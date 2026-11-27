@@ -58,7 +58,13 @@ export const routes: Routes = [
         path: 'historico-adm',
         canActivate: [adminGuard],
         loadComponent: () =>
-            import('./pages/historico-adm/historico-adm').then((m) => m.HistoricoAdm),
+            import('./pages/historico-adm/historico-adm').then((m) => m.Historicoadm),
+    },
+    {
+        path: 'perfil-adm',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+            import('./pages/perfil-adm/perfil-adm').then((m) => m.Perfiladm),
     },
     {
         path: '**',
