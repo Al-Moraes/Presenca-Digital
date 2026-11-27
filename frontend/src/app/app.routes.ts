@@ -20,16 +20,19 @@ export const routes: Routes = [
     },
     {
         path: 'justificativa',
+        canActivate: [authGuard],
         loadComponent: () =>
             import('./pages/justificativa/justificativa').then((m) => m.Justificativa),
     },
     {
         path: 'solicitacoes',
+        canActivate: [authGuard],
         loadComponent: () =>
             import('./pages/solicitacoes/solicitacoes').then((m) => m.Solicitacoes),
     },
     {
         path: 'relatorio',
+        canActivate: [authGuard],
         loadComponent: () =>
             import('./pages/relatorio/relatorio').then((m) => m.Relatorio),
     },
@@ -43,6 +46,18 @@ export const routes: Routes = [
         canActivate: [adminGuard],
         loadComponent: () =>
             import('./pages/admin/admin').then((m) => m.Admin),
+    },
+    {
+        path: 'home-adm',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+            import('./pages/home-adm/homeadm').then((m) => m.Homeadm),
+    },
+    {
+        path: 'historico-adm',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+            import('./pages/historico-adm/historico-adm').then((m) => m.HistoricoAdm),
     },
     {
         path: '**',
