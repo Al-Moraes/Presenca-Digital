@@ -13,8 +13,7 @@
 
     <nav class="sidebar-nav">
 
-      <a class="nav-item"
-         routerLink="/home">
+      <a class="nav-item" routerLink="/home">
         <svg class="nav-icon" viewBox="0 0 24 24"
              fill="none" stroke="currentColor" stroke-width="2">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
@@ -80,12 +79,12 @@
 
     <div class="pagina">
 
-      <!-- CABEÇALHO SEM A SETA -->
       <div class="cabecalho">
         <h1>Nova Justificativa</h1>
       </div>
 
       <!-- FORMULÁRIO -->
+
       <div class="conteudo">
 
         <div class="campo">
@@ -120,7 +119,7 @@
               id="outraJustificativa"
               type="text"
               [(ngModel)]="outraJustificativa"
-              placeholder="Digite sua justificativa">
+              placeholder="Ex.: Quebrei minha perna">
 
             <button
               type="button"
@@ -129,29 +128,38 @@
               Adicionar
             </button>
           </div>
+
+          <!-- MOSTRAR A JUSTIFICATIVA ADICIONADA -->
+          <p
+            class="motivo-adicionado"
+            *ngIf="descricaoOutro">
+            <strong>Justificativa adicionada:</strong>
+            {{ descricaoOutro }}
+          </p>
+
         </div>
 
         <!-- DATA DA FALTA -->
         <div class="campo">
-  <label for="data">Data da Falta</label>
+          <label for="data">Data da Falta</label>
 
-  <div class="campo-data">
-    <input
-      id="data"
-      type="date"
-      [min]="minData"
-      [max]="maxData"
-      [(ngModel)]="dataFalta"
-      (change)="validarData()">
-  </div>
-</div>
+          <div class="campo-data">
+            <input
+              id="data"
+              type="date"
+              [min]="minData"
+              [max]="maxData"
+              [(ngModel)]="dataFalta"
+              (change)="validarData()">
+          </div>
+        </div>
 
         <!-- DOCUMENTO -->
         <div class="campo">
           <label for="arquivo">Documento</label>
 
           <div class="area-upload"
-               [class.arquivo-adicionado]="arquivoSelecionado">
+               [class.arquivo-adicionado]="arquivoSelecionado || arquivoBase64Atual">
 
             <input
               #arquivoInput
@@ -161,7 +169,7 @@
               (change)="selecionarArquivo($event)"
               hidden>
 
-            <ng-container *ngIf="!arquivoSelecionado">
+            <ng-container *ngIf="!arquivoSelecionado && !arquivoBase64Atual">
               <div class="icone-upload">📄</div>
 
               <p>Clique para anexar ou arraste o arquivo aqui</p>
@@ -175,18 +183,24 @@
               </button>
             </ng-container>
 
-            <ng-container *ngIf="arquivoSelecionado">
+            <ng-container *ngIf="arquivoSelecionado || arquivoBase64Atual">
               <div class="arquivo-info">
                 <div class="icone-arquivo">📎</div>
 
                 <div class="dados-arquivo">
                   <strong>{{ nomeArquivo }}</strong>
                   <span>
-                    {{ (arquivoSelecionado.size / 1024 / 1024).toFixed(2) }} MB
+                   {{ arquivoSelecionado ? (arquivoSelecionado.size / 1024 / 1024).toFixed(2) : '0.00' }} MB
                   </span>
                 </div>
+                
+                <button
+                 type="button"
+                   class="btn-anexar"
+                   (click)="arquivoInput.click()">Trocar documento</button>
 
                 <button
+                *ngIf="arquivoSelecionado"
                   type="button"
                   class="btn-remover"
                   (click)="removerArquivo()"
