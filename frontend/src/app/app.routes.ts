@@ -9,7 +9,6 @@ import { Homeadm } from './pages/home-adm/homeadm';
 export const routes: Routes = [
     { path: 'justificativa', component: Justificativa },
     { path: 'admin', component: Admin },
-    { path: 'homeadm', component: Homeadm},
     {
         path: '',
         loadComponent: () =>

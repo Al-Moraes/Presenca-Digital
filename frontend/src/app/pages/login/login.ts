@@ -40,7 +40,7 @@ export class Login {
     if(loginComSucesso) {
 
        if (this.authFacade.admin()) {
-      this.router.navigateByUrl('/admin');
+      this.router.navigateByUrl('/home-adm');
     }else {
       this.router.navigateByUrl('/home');
       }
