@@ -68,6 +68,11 @@ export const routes: Routes = [
             import('./pages/perfil-adm/perfil-adm').then((m) => m.Perfiladm),
     },
     {
+        path: 'perfil',
+        loadComponent: () =>
+            import('./pages/perfil/perfil').then((m) => m.Perfil),
+    },
+    {
         path: '**',
         redirectTo: '',
     },

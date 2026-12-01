@@ -70,12 +70,12 @@
 
 .nav-item:hover {
   background: #f1f5f9;
-  color: #405cff;
+  color: #0863b8;
 }
 
 .nav-item.active {
   background: #eff3ff;
-  color: #405cff;
+  color: #174e7e;
   font-weight: 600;
 }
 
@@ -138,7 +138,7 @@
   min-width: 40px;
   border: none;
   border-radius: 50%;
-  background: #405cff;
+  background: #174e7e;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
@@ -146,11 +146,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 5px rgba(64, 92, 255, 0.2);
+  box-shadow: 0 2px 5px rgba(18, 33, 122, 0.2);
 }
 
 .botao-perfil:hover {
-  background: #3049d8;
+  background: #e4f1fc;
+  color: #174e7e;
 }
 
 .menu-perfil {
@@ -350,7 +351,7 @@
 
 .titulo-solicitacoes a {
   font-size: 14px;
-  color: #405cff;
+  color: #174e7e;
   text-decoration: none;
   font-weight: 500;
 }

@@ -107,21 +107,11 @@
             <!-- MINHA CONTA -->
             <button
               type="button"
-              (click)="abrirPerfil()">
+              [routerLink]="['/perfil']"
+              (click)="menuPerfilAberto = false">
 
               <span>👤</span>
               Minha Conta
-
-            </button>
-
-            <!-- SAIR DA CONTA -->
-            <button
-              type="button"
-              class="sair-perfil"
-              (click)="sairDaConta()">
-
-              <span>↪</span>
-              Sair da conta
 
             </button>
 

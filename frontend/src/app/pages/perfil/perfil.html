@@ -3,7 +3,7 @@
   <header class="perfil-topo">
     <div>
       <h1>Minha Conta</h1>
-      <p>Visualize e atualize seus dados pessoais.</p>
+      <p>Visualize e atualize seus dados pessoais e acadêmicos.</p>
     </div>
 
     <a routerLink="/home" class="voltar">
@@ -13,7 +13,9 @@
 
   <section class="perfil-card">
 
+    <!-- IDENTIFICAÇÃO DO ALUNO -->
     <div class="perfil-identificacao">
+
       <div class="avatar">
         {{ dados.nome.charAt(0).toUpperCase() || 'A' }}
       </div>
@@ -23,23 +25,31 @@
         <p>{{ dados.email }}</p>
         <span class="etiqueta">Aluno</span>
       </div>
+
     </div>
 
     <div class="divisor"></div>
 
+    <!-- TÍTULO E BOTÃO EDITAR -->
     <div class="secao-titulo">
+
       <div>
-        <h3>Dados pessoais</h3>
-        <p>Informações da sua conta no sistema.</p>
+        <h3>Informações do perfil</h3>
+        <p>Gerencie suas informações pessoais e escolares.</p>
       </div>
 
       @if (!editando) {
-        <button class="botao-editar" (click)="editar()">
+        <button
+          type="button"
+          class="botao-editar"
+          (click)="editar()">
           ✎ Editar dados
         </button>
       }
+
     </div>
 
+    <!-- MENSAGENS -->
     @if (mensagem) {
       <div
         class="mensagem"
@@ -51,10 +61,21 @@
 
     <form #formPerfil="ngForm" (ngSubmit)="salvar()">
 
+      <!-- DADOS PESSOAIS -->
+
+      <div class="divisor"></div>
+
+      <div class="secao-titulo">
+        <div>
+          <h3>Dados pessoais</h3>
+          <p>Informações de identificação do aluno.</p>
+        </div>
+      </div>
+
       <div class="campos-grid">
 
         <div class="campo">
-          <label>Nome completo</label>
+          <label>Nome completo *</label>
           <input
             type="text"
             name="nome"
@@ -73,32 +94,129 @@
         </div>
 
         <div class="campo">
-          <label>Registro Acadêmico (RA)</label>
-          <input
-            type="text"
-            name="ra"
-            [(ngModel)]="dados.ra"
-            [readonly]="!editando"
-            required>
-        </div>
-
-        <div class="campo">
-          <label>Telefone</label>
-          <input
-            type="tel"
-            name="telefone"
-            [(ngModel)]="dados.telefone"
-            [readonly]="!editando"
-            required>
-        </div>
-
-        <div class="campo">
           <label>Data de nascimento</label>
           <input
             type="date"
             name="dataNascimento"
             [(ngModel)]="dados.dataNascimento"
             [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Telefone *</label>
+          <input
+            type="tel"
+            name="telefone"
+            [(ngModel)]="dados.telefone"
+            [readonly]="!editando"
+            placeholder="(00) 00000-0000"
+            required>
+        </div>
+
+      </div>
+
+      <!-- ENDEREÇO RESIDENCIAL -->
+
+      <div class="divisor"></div>
+
+      <div class="secao-titulo">
+        <div>
+          <h3>Endereço residencial</h3>
+          <p>Informações sobre a residência do aluno.</p>
+        </div>
+      </div>
+
+      <div class="campos-grid">
+
+        <div class="campo">
+          <label>Rua / Avenida</label>
+          <input
+            type="text"
+            name="endereco"
+            [(ngModel)]="dados.endereco"
+            [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Número</label>
+          <input
+            type="text"
+            name="numero"
+            [(ngModel)]="dados.numero"
+            [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Complemento</label>
+          <input
+            type="text"
+            name="complemento"
+            [(ngModel)]="dados.complemento"
+            [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Bairro</label>
+          <input
+            type="text"
+            name="bairro"
+            [(ngModel)]="dados.bairro"
+            [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Cidade</label>
+          <input
+            type="text"
+            name="cidade"
+            [(ngModel)]="dados.cidade"
+            [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Estado</label>
+          <input
+            type="text"
+            name="estado"
+            [(ngModel)]="dados.estado"
+            [readonly]="!editando"
+            maxlength="2"
+            placeholder="Ex.: AP">
+        </div>
+
+        <div class="campo">
+          <label>CEP</label>
+          <input
+            type="text"
+            name="cep"
+            [(ngModel)]="dados.cep"
+            [readonly]="!editando"
+            placeholder="00000-000">
+        </div>
+
+      </div>
+
+      <!-- INFORMAÇÕES ACADÊMICAS -->
+
+      <div class="divisor"></div>
+
+      <div class="secao-titulo">
+        <div>
+          <h3>Informações acadêmicas</h3>
+          <p>Dados relacionados à vida escolar do aluno.</p>
+        </div>
+      </div>
+
+      <div class="campos-grid">
+
+        <div class="campo">
+          <label>Registro Acadêmico (RA) *</label>
+          <input
+            type="text"
+            name="ra"
+            [(ngModel)]="dados.ra"
+            [readonly]="!editando"
+            required>
         </div>
 
         <div class="campo">
@@ -119,10 +237,87 @@
             [readonly]="!editando">
         </div>
 
+        <div class="campo">
+          <label>Série / Período</label>
+          <input
+            type="text"
+            name="serie"
+            [(ngModel)]="dados.serie"
+            [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Turno</label>
+          <input
+            type="text"
+            name="turno"
+            [(ngModel)]="dados.turno"
+            [readonly]="!editando"
+            placeholder="Matutino, vespertino ou noturno">
+        </div>
+
+        <div class="campo">
+          <label>Ano letivo</label>
+          <input
+            type="text"
+            name="anoLetivo"
+            [(ngModel)]="dados.anoLetivo"
+            [readonly]="!editando"
+            placeholder="Ex.: 2026">
+        </div>
+
       </div>
 
+      <!-- RESPONSÁVEL E EMERGÊNCIA -->
+
+      <div class="divisor"></div>
+
+      <div class="secao-titulo">
+        <div>
+          <h3>Responsável e emergência</h3>
+          <p>Contatos para situações necessárias.</p>
+        </div>
+      </div>
+
+      <div class="campos-grid">
+
+        <div class="campo">
+          <label>Nome do responsável</label>
+          <input
+            type="text"
+            name="nomeResponsavel"
+            [(ngModel)]="dados.nomeResponsavel"
+            [readonly]="!editando">
+        </div>
+
+        <div class="campo">
+          <label>Telefone do responsável</label>
+          <input
+            type="tel"
+            name="telefoneResponsavel"
+            [(ngModel)]="dados.telefoneResponsavel"
+            [readonly]="!editando"
+            placeholder="(00) 00000-0000">
+        </div>
+
+        <div class="campo">
+          <label>Contato de emergência</label>
+          <input
+            type="tel"
+            name="contatoEmergencia"
+            [(ngModel)]="dados.contatoEmergencia"
+            [readonly]="!editando"
+            placeholder="(00) 00000-0000">
+        </div>
+
+      </div>
+
+      <!-- BOTÕES DE AÇÃO -->
+
       @if (editando) {
+
         <div class="acoes">
+
           <button
             type="button"
             class="botao-cancelar"
@@ -136,7 +331,9 @@
             [disabled]="formPerfil.invalid">
             Salvar alterações
           </button>
+
         </div>
+
       }
 
     </form>
@@ -145,7 +342,7 @@
 
   <p class="aviso">
     Mantenha seus dados atualizados para facilitar a comunicação
-    com a coordenação.
+    com a coordenação e a instituição de ensino.
   </p>
 
 </div>
