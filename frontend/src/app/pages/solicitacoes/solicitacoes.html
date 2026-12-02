@@ -1,19 +1,22 @@
 <div class="app-layout">
+  <!-- Link rápido para pular o menu lateral via teclado -->
+  <a href="#conteudo-principal" class="sr-only">Pular para o conteúdo principal</a>
 
   <!-- Menu Lateral Fixo -->
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="Barra lateral de navegação">
     <div class="sidebar-header">
-      <img
-        class="logo-placeholder"
-        routerLink="/home"
-        src="/presenca-digital.png.png"
-        alt="Logo"
-      >
+      <a routerLink="/home" aria-label="Presença Digital - Ir para a página inicial">
+        <img
+          class="logo-placeholder"
+          src="/presenca-digital.png.png"
+          alt="Logotipo Presença Digital"
+        >
+      </a>
     </div>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Menu principal do aluno">
       <a class="nav-item" routerLink="/home">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
@@ -22,7 +25,7 @@
       </a>
 
       <a class="nav-item" routerLink="/justificativa">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="8" x2="12" y2="16"></line>
@@ -31,8 +34,8 @@
         <span>Nova Justificativa</span>
       </a>
 
-      <a class="nav-item active" routerLink="/solicitacoes">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+      <a class="nav-item active" routerLink="/solicitacoes" aria-current="page">
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
           <polyline points="14 2 14 8 20 8"></polyline>
@@ -41,20 +44,11 @@
         </svg>
         <span>Solicitações</span>
       </a>
-
-      <!-- <a class="nav-item" routerLink="/relatorio">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
-        <span>Histórico</span>
-      </a> -->
     </nav>
 
     <div class="sidebar-footer">
       <a class="nav-item logout" routerLink="/login">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
           <polyline points="16 17 21 12 16 7"></polyline>
@@ -66,14 +60,16 @@
   </aside>
 
   <!-- Área de Conteúdo Principal -->
-  <main class="main-content">
+  <main id="conteudo-principal" class="main-content" tabindex="-1">
 
     <header class="content-header">
       <h1 class="page-title">Solicitações</h1>
 
       <div class="filters-bar">
         <div class="select-wrapper">
+          <label for="filtro-status-select" class="sr-only">Filtrar solicitações por status</label>
           <select
+            id="filtro-status-select"
             class="custom-select"
             [value]="filtroAtivo"
             (change)="selecionarFiltro($any($event.target).value)"
@@ -88,12 +84,14 @@
     </header>
 
     <!-- Abas funcionais -->
-    <nav class="tabs-bar">
+    <div class="tabs-bar" role="tablist" aria-label="Filtrar solicitações por categoria">
  
       <button
         type="button"
+        role="tab"
         class="tab-button"
         [class.active]="filtroAtivo === 'todas'"
+        [attr.aria-selected]="filtroAtivo === 'todas'"
         (click)="selecionarFiltro('todas')"
       >
         Todas
@@ -101,55 +99,68 @@
 
       <button
         type="button"
+        role="tab"
         class="tab-button"
         [class.active]="filtroAtivo === 'pendentes'"
+        [attr.aria-selected]="filtroAtivo === 'pendentes'"
         (click)="selecionarFiltro('pendentes')"
       >
         Pendentes
-        <span class="badge">{{ quantidadePendentes }}</span>
+        <span class="badge">
+          {{ quantidadePendentes }}<span class="sr-only"> solicitações</span>
+        </span>
       </button>
 
       <button
         type="button"
+        role="tab"
         class="tab-button"
         [class.active]="filtroAtivo === 'aprovados'"
+        [attr.aria-selected]="filtroAtivo === 'aprovados'"
         (click)="selecionarFiltro('aprovados')"
       >
         Aprovados
-        <span class="badge">{{ quantidadeAprovados }}</span>
+        <span class="badge">
+          {{ quantidadeAprovados }}<span class="sr-only"> solicitações</span>
+        </span>
       </button>
 
       <button
         type="button"
+        role="tab"
         class="tab-button"
         [class.active]="filtroAtivo === 'indeferidos'"
+        [attr.aria-selected]="filtroAtivo === 'indeferidos'"
         (click)="selecionarFiltro('indeferidos')"
       >
         Indeferidos
-        <span class="badge">{{ quantidadeIndeferidos }}</span>
+        <span class="badge">
+          {{ quantidadeIndeferidos }}<span class="sr-only"> solicitações</span>
+        </span>
       </button>
 
-    </nav>
+    </div>
 
     <!-- Lista filtrada -->
-    <div class="requests-list">
+    <section class="requests-list" aria-label="Lista de solicitações filtradas" aria-live="polite">
 
       <article
         class="request-card"
         *ngFor="let justificativa of justificativasFiltradas"
+        [attr.aria-labelledby]="'card-titulo-' + justificativa.id"
       >
         <div class="card-info">
 
           <div class="card-title-row">
-            <h3 class="card-title">
+            <h2 [id]="'card-titulo-' + justificativa.id" class="card-title">
               {{ justificativa.tipoJustificativa }}
-            </h3>
+            </h2>
 
             <span
               class="status-badge"
               [ngClass]="classeStatus(justificativa.status)"
             >
-              {{ obterStatus(justificativa.status) }}
+              <span class="sr-only">Status: </span>{{ obterStatus(justificativa.status) }}
             </span>
           </div>
 
@@ -158,8 +169,8 @@
             {{ justificativa.dataFalta | date:'dd/MM/yyyy' }}
           </p>
           <p class="card-meta">
-            <strong>Motivo</strong>
-            {{obterMotivo(justificativa)}}
+            <strong>Motivo:</strong>
+            {{ obterMotivo(justificativa) }}
           </p>
 
           <!-- Aviso enquanto aguarda análise -->
@@ -189,13 +200,14 @@
 
         <div class="card-actions">
           <button
-          *ngIf="obterStatus(justificativa.status) === 'Em análise'"
+            *ngIf="obterStatus(justificativa.status) === 'Em análise'"
             class="btn-icon edit"
             type="button"
             title="Editar justificativa"
+            [attr.aria-label]="'Editar justificativa de ' + justificativa.tipoJustificativa + ' da data ' + (justificativa.dataFalta | date:'dd/MM/yyyy')"
             (click)="editarJustificativa(justificativa)"
           >
-            <svg viewBox="0 0 24 24" fill="none"
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
               <path d="M12 20h9"></path>
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -206,9 +218,10 @@
             class="btn-icon view"
             type="button"
             title="Visualizar documento"
+            [attr.aria-label]="'Visualizar documento da justificativa de ' + justificativa.tipoJustificativa + ' da data ' + (justificativa.dataFalta | date:'dd/MM/yyyy') + ' (abre em nova aba)'"
             (click)="visualizarDocumento(justificativa)"
           >
-            <svg viewBox="0 0 24 24" fill="none"
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
               <circle cx="12" cy="12" r="3"></circle>
@@ -221,10 +234,11 @@
       <p
         *ngIf="justificativasFiltradas.length === 0"
         class="empty-message"
+        role="status"
       >
         Nenhuma solicitação encontrada nesta categoria.
       </p>
 
-    </div>
+    </section>
   </main>
 </div>

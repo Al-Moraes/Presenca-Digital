@@ -1,20 +1,23 @@
 <div class="app-layout">
+  <!-- Link rápido para pular o menu lateral via teclado -->
+  <a href="#conteudo-principal" class="sr-only">Pular para o conteúdo principal</a>
 
   <!-- MENU LATERAL -->
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="Barra lateral de navegação">
 
     <div class="sidebar-header">
-      <img
-        class="logo-placeholder"
-        routerLink="/home"
-        src="/presenca-digital.png.png"
-        alt="Logo Presença Digital">
+      <a routerLink="/home" aria-label="Presença Digital - Ir para a página inicial">
+        <img
+          class="logo-placeholder"
+          src="/presenca-digital.png.png"
+          alt="Logotipo Presença Digital">
+      </a>
     </div>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Menu principal do aluno">
 
       <a class="nav-item" routerLink="/home">
-        <svg class="nav-icon" viewBox="0 0 24 24"
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"
              fill="none" stroke="currentColor" stroke-width="2">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           <polyline points="9 22 9 12 15 12 15 22"/>
@@ -24,8 +27,9 @@
 
       <a class="nav-item active"
          routerLink="/justificativa"
-         routerLinkActive="active">
-        <svg class="nav-icon" viewBox="0 0 24 24"
+         routerLinkActive="active"
+         aria-current="page">
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"
              fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"/>
           <line x1="12" y1="8" x2="12" y2="16"/>
@@ -37,7 +41,7 @@
       <a class="nav-item"
          routerLink="/solicitacoes"
          routerLinkActive="active">
-        <svg class="nav-icon" viewBox="0 0 24 24"
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"
              fill="none" stroke="currentColor" stroke-width="2">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
@@ -47,22 +51,11 @@
         <span>Solicitações</span>
       </a>
 
-     <!-- <a class="nav-item"
-         routerLink="/relatorio"
-         routerLinkActive="active">
-        <svg class="nav-icon" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/>
-          <polyline points="12 6 12 12 16 14"/>
-        </svg>
-        <span>Histórico</span>
-      </a> -->
-
     </nav>
 
     <div class="sidebar-footer">
       <a class="nav-item logout" routerLink="/login">
-        <svg class="nav-icon" viewBox="0 0 24 24"
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"
              fill="none" stroke="currentColor" stroke-width="2">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
           <polyline points="16 17 21 12 16 7"/>
@@ -75,23 +68,25 @@
   </aside>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <main class="main-content">
+  <main id="conteudo-principal" class="main-content" tabindex="-1">
 
     <div class="pagina">
 
-      <div class="cabecalho">
+      <header class="cabecalho">
         <h1>Nova Justificativa</h1>
-      </div>
+      </header>
 
       <!-- FORMULÁRIO -->
+      <form class="conteudo" (ngSubmit)="enviarJustificativa()" novalidate>
 
-      <div class="conteudo">
-
+        <!-- TIPO DE JUSTIFICATIVA -->
         <div class="campo">
           <label for="tipo">Tipo de Justificativa</label>
 
           <select
             id="tipo"
+            name="tipoJustificativa"
+            aria-required="true"
             [(ngModel)]="tipoJustificativa"
             (change)="selecionarOutro()">
 
@@ -117,6 +112,7 @@
           <div class="campo-outro">
             <input
               id="outraJustificativa"
+              name="outraJustificativa"
               type="text"
               [(ngModel)]="outraJustificativa"
               placeholder="Ex.: Quebrei minha perna">
@@ -132,6 +128,8 @@
           <!-- MOSTRAR A JUSTIFICATIVA ADICIONADA -->
           <p
             class="motivo-adicionado"
+            role="status"
+            aria-live="polite"
             *ngIf="descricaoOutro">
             <strong>Justificativa adicionada:</strong>
             {{ descricaoOutro }}
@@ -142,11 +140,17 @@
         <!-- DATA DA FALTA -->
         <div class="campo">
           <label for="data">Data da Falta</label>
+          <span id="dica-data" class="sr-only">
+            Selecione apenas dias úteis dentro dos últimos 14 dias.
+          </span>
 
           <div class="campo-data">
             <input
               id="data"
+              name="dataFalta"
               type="date"
+              aria-required="true"
+              aria-describedby="dica-data"
               [min]="minData"
               [max]="maxData"
               [(ngModel)]="dataFalta"
@@ -156,9 +160,11 @@
 
         <!-- DOCUMENTO -->
         <div class="campo">
-          <label for="arquivo">Documento</label>
+          <label id="label-documento" for="arquivo">Documento</label>
 
           <div class="area-upload"
+               role="region"
+               aria-labelledby="label-documento"
                [class.arquivo-adicionado]="arquivoSelecionado || arquivoBase64Atual">
 
             <input
@@ -170,42 +176,46 @@
               hidden>
 
             <ng-container *ngIf="!arquivoSelecionado && !arquivoBase64Atual">
-              <div class="icone-upload">📄</div>
+              <div class="icone-upload" aria-hidden="true">📄</div>
 
               <p>Clique para anexar ou arraste o arquivo aqui</p>
-              <span>PDF, JPG ou PNG até 10 MB</span>
+              <span id="upload-instrucoes">PDF, JPG ou PNG até 10 MB</span>
 
               <button
                 type="button"
                 class="btn-anexar"
+                aria-describedby="upload-instrucoes"
                 (click)="arquivoInput.click()">
                 Selecionar arquivo
               </button>
             </ng-container>
 
             <ng-container *ngIf="arquivoSelecionado || arquivoBase64Atual">
-              <div class="arquivo-info">
-                <div class="icone-arquivo">📎</div>
+              <div class="arquivo-info" role="status" aria-live="polite">
+                <div class="icone-arquivo" aria-hidden="true">📎</div>
 
                 <div class="dados-arquivo">
                   <strong>{{ nomeArquivo }}</strong>
                   <span>
-                   {{ arquivoSelecionado ? (arquivoSelecionado.size / 1024 / 1024).toFixed(2) : '0.00' }} MB
+                    {{ arquivoSelecionado ? (arquivoSelecionado.size / 1024 / 1024).toFixed(2) : '0.00' }} MB
                   </span>
                 </div>
                 
                 <button
-                 type="button"
-                   class="btn-anexar"
-                   (click)="arquivoInput.click()">Trocar documento</button>
+                  type="button"
+                  class="btn-anexar"
+                  [attr.aria-label]="'Trocar documento anexado: ' + nomeArquivo"
+                  (click)="arquivoInput.click()">
+                  Trocar documento
+                </button>
 
                 <button
-                *ngIf="arquivoSelecionado"
+                  *ngIf="arquivoSelecionado"
                   type="button"
                   class="btn-remover"
                   (click)="removerArquivo()"
-                  aria-label="Remover arquivo">
-                  ✕
+                  [attr.aria-label]="'Remover arquivo ' + nomeArquivo">
+                  <span aria-hidden="true">✕</span>
                 </button>
               </div>
             </ng-container>
@@ -221,30 +231,30 @@
 
           <textarea
             id="observacoes"
+            name="observacoes"
             [(ngModel)]="observacoes"
             placeholder="Digite suas observações...">
           </textarea>
         </div>
 
         <!-- MENSAGEM DE ERRO -->
-        <div class="mensagem erro" *ngIf="mensagemErro">
-          ⚠ {{ mensagemErro }}
+        <div class="mensagem erro" role="alert" aria-live="assertive" *ngIf="mensagemErro">
+          <span aria-hidden="true">⚠</span> {{ mensagemErro }}
         </div>
 
         <!-- MENSAGEM DE SUCESSO -->
-        <div class="mensagem sucesso" *ngIf="mensagemSucesso">
-          ✓ {{ mensagemSucesso }}
+        <div class="mensagem sucesso" role="status" aria-live="polite" *ngIf="mensagemSucesso">
+          <span aria-hidden="true">✓</span> {{ mensagemSucesso }}
         </div>
 
         <!-- ENVIAR -->
         <button
-          type="button"
-          class="btn-enviar"
-          (click)="enviarJustificativa()">
+          type="submit"
+          class="btn-enviar">
           Enviar Justificativa
         </button>
 
-      </div>
+      </form>
     </div>
 
   </main>
