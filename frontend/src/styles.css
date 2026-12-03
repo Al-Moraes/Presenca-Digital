@@ -28,6 +28,20 @@ textarea:focus-visible,
   border: 0;
 }
 
+.sr-only:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 6px;
+  z-index: 9999;
+  clip: auto;
+}
+
 /* 3. Respeita a preferência do sistema para redução de animações */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -38,4 +52,116 @@ textarea:focus-visible,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* =========================================================
+   4. MODO ESCURO (DARK MODE - Conforto Visual)
+   ========================================================= */
+html.a11y-modo-escuro,
+html.a11y-modo-escuro body,
+html.a11y-modo-escuro .app-layout,
+html.a11y-modo-escuro .container-admin,
+html.a11y-modo-escuro .main-content,
+html.a11y-modo-escuro .principal,
+html.a11y-modo-escuro .conteudo,
+html.a11y-modo-escuro .login-container {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+html.a11y-modo-escuro .sidebar,
+html.a11y-modo-escuro .request-card,
+html.a11y-modo-escuro .card-justificativa,
+html.a11y-modo-escuro .kpi-card,
+html.a11y-modo-escuro .painel-box,
+html.a11y-modo-escuro .login-card,
+html.a11y-modo-escuro .solicitacao,
+html.a11y-modo-escuro .card-resumo,
+html.a11y-modo-escuro .menu-perfil,
+html.a11y-modo-escuro .area-upload {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.a11y-modo-escuro h1,
+html.a11y-modo-escuro h2,
+html.a11y-modo-escuro h3,
+html.a11y-modo-escuro strong,
+html.a11y-modo-escuro label,
+html.a11y-modo-escuro .page-title,
+html.a11y-modo-escuro .card-title {
+  color: #f8fafc !important;
+}
+
+html.a11y-modo-escuro p,
+html.a11y-modo-escuro span,
+html.a11y-modo-escuro .nav-item,
+html.a11y-modo-escuro .card-meta {
+  color: #cbd5e1 !important;
+}
+
+html.a11y-modo-escuro .nav-item:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-modo-escuro .nav-item.active {
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-modo-escuro input,
+html.a11y-modo-escuro select,
+html.a11y-modo-escuro textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+/* =========================================================
+   5. ALTO CONTRASTE (Baixa Visão Severa)
+   ========================================================= */
+html.a11y-alto-contraste,
+html.a11y-alto-contraste body,
+html.a11y-alto-contraste .app-layout,
+html.a11y-alto-contraste .container-admin,
+html.a11y-alto-contraste .sidebar,
+html.a11y-alto-contraste .main-content,
+html.a11y-alto-contraste .principal,
+html.a11y-alto-contraste .conteudo,
+html.a11y-alto-contraste .login-container,
+html.a11y-alto-contraste .request-card,
+html.a11y-alto-contraste .card-justificativa,
+html.a11y-alto-contraste .kpi-card,
+html.a11y-alto-contraste .painel-box,
+html.a11y-alto-contraste .login-card,
+html.a11y-alto-contraste .solicitacao,
+html.a11y-alto-contraste .card-resumo,
+html.a11y-alto-contraste .menu-perfil,
+html.a11y-alto-contraste .area-upload {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.a11y-alto-contraste a,
+html.a11y-alto-contraste button,
+html.a11y-alto-contraste .nav-item.active,
+html.a11y-alto-contraste h1,
+html.a11y-alto-contraste h2,
+html.a11y-alto-contraste h3,
+html.a11y-alto-contraste strong {
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
+}
+
+html.a11y-alto-contraste button,
+html.a11y-alto-contraste input,
+html.a11y-alto-contraste select,
+html.a11y-alto-contraste textarea {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffff00 !important;
 }
