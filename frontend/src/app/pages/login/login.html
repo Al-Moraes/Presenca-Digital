@@ -1,57 +1,86 @@
-<div class="login-container">
+<main class="login-container">
   <div class="login-card">
     
     <!-- Logótipo -->
-    <div class="logo-container">
-      <img class="logo" src="/presenca-digital.png.png" alt="Presenca Digital"  />
-    </div>
-
-    <!-- Cabeçalho -->
-    <h1 class="title">Bem-Vindo!</h1>
-    <p class="subtitle">Acesse sua conta</p>
+    <header class="logo-container">
+      <img class="logo" src="/presenca-digital.png.png" alt="Logotipo Presença Digital" />
+      <h1 class="title">Bem-Vindo!</h1>
+      <p class="subtitle">Acesse sua conta</p>
+    </header>
 
     <!-- Formulário -->
-    <form [formGroup]="formulario" class="login-form">
+    <form [formGroup]="formulario" (ngSubmit)="entrar()" class="login-form" novalidate>
+      
+      <!-- Campo E-mail -->
       <div class="form-group">
         <label for="email">E-mail</label>
-        <p><input type="email" formControlName="email" placeholder="Insira seu E-mail"/></p>
-        @if(formulario.get('email')?.touched && formulario.get('email')?.invalid) {
-          @if(formulario.get('email')?.errors?.['required']) {
-            <small style="color: red;">E-mail Obrigatório!</small>
-          }
-          @if(formulario.get('email')?.errors?.['email']) {
-            <small style="color: red;">E-mail Inválido.</small>
-          }
-        }
+        <p>
+          <input 
+            id="email"
+            type="email" 
+            formControlName="email" 
+            placeholder="Insira seu E-mail"
+            autocomplete="email"
+            aria-required="true"
+            [attr.aria-invalid]="formulario.get('email')?.touched && formulario.get('email')?.invalid"
+            aria-describedby="erro-email"
+          />
+        </p>
 
+        <div id="erro-email" role="alert" aria-live="polite">
+          @if(formulario.get('email')?.touched && formulario.get('email')?.invalid) {
+            @if(formulario.get('email')?.errors?.['required']) {
+              <small style="color: #b91c1c;">E-mail obrigatório!</small>
+            }
+            @if(formulario.get('email')?.errors?.['email']) {
+              <small style="color: #b91c1c;">E-mail inválido. Digite um endereço válido.</small>
+            }
+          }
+        </div>
       </div>
 
+      <!-- Campo Senha -->
       <div class="form-group">
         <label for="password">Senha</label>
-        <p><input type="password" formControlName="senha" placeholder="Digite sua senha"/></p>
-        @if(formulario.get('senha')?.touched && formulario.get('senha')?.invalid) {
-          @if(formulario.get('senha')?.errors?.['required']) {
-            <small style="color: red;">A senha é Obrigatória!</small>
+        <p>
+          <input 
+            id="password"
+            type="password" 
+            formControlName="senha" 
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            aria-required="true"
+            [attr.aria-invalid]="formulario.get('senha')?.touched && formulario.get('senha')?.invalid"
+            aria-describedby="erro-senha"
+          />
+        </p>
+
+        <div id="erro-senha" role="alert" aria-live="polite">
+          @if(formulario.get('senha')?.touched && formulario.get('senha')?.invalid) {
+            @if(formulario.get('senha')?.errors?.['required']) {
+              <small style="color: #b91c1c;">A senha é obrigatória!</small>
+            }
+            @if(formulario.get('senha')?.errors?.['minlength']) {
+              <small style="color: #b91c1c;">A senha deve ter no mínimo 8 caracteres.</small>
+            }
           }
-          @if(formulario.get('senha')?.errors?.['minLength']) {
-            <small style="color: red;">A senha deve ter no mínimo 8 caracteres.</small>
-          }
-        }
+        </div>
       </div>
+
       <br>
+
       <!-- Botões de Ação -->
       <div class="actions">
-        <button type="submit" (click)="entrar()" class="btn-primary" routerLink="/home" [disabled]="formulario.invalid">Entrar</button>
+        <button 
+          type="submit" 
+          class="btn-primary" 
+          [disabled]="formulario.invalid"
+          [attr.aria-disabled]="formulario.invalid">
+          Entrar
+        </button>
       </div>
-      <!-- Link redirecionando para o Cadastro -->
-       
-     <!-- <a
-        routerLink="/cadastro"
-        class="esqueci-senha"
-      >
-           Já possui conta? Faça login
-      </a> -->
+
     </form>
 
   </div>
-</div>
+</main>

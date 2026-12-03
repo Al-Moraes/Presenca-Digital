@@ -1,20 +1,23 @@
 <div class="container-admin">
+  <!-- Link rápido para pular o menu lateral via teclado -->
+  <a href="#conteudo-principal" class="sr-only">Pular para o conteúdo principal</a>
 
   <!-- Menu Lateral Fixo à Esquerda -->
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="Barra lateral de navegação">
     <div class="sidebar-header">
-      <img
-        class="logo-placeholder"
-        routerLink="/home"
-        src="/presenca-digital.png.png"
-        alt="Logo"
-      >
+      <a routerLink="/home-adm" aria-label="Presença Digital - Ir para a página inicial">
+        <img
+          class="logo-placeholder"
+          src="/presenca-digital.png.png"
+          alt="Logotipo Presença Digital"
+        >
+      </a>
     </div>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Menu principal da coordenação">
 
-      <a class="nav-item" routerLink="/home">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+      <a class="nav-item" routerLink="/home-adm">
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
@@ -22,10 +25,8 @@
         <span>Início</span>
       </a>
 
-      
-
-      <a class="nav-item active" routerLink="/solicitacoes">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+      <a class="nav-item active" routerLink="/admin" aria-current="page">
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
           <polyline points="14 2 14 8 20 8"></polyline>
@@ -35,8 +36,8 @@
         <span>Painel da Coordenação</span>
       </a>
 
-      <a class="nav-item" routerLink="/relatorio">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+      <a class="nav-item" routerLink="/historico-adm">
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"></circle>
           <polyline points="12 6 12 12 16 14"></polyline>
@@ -48,7 +49,7 @@
 
     <div class="sidebar-footer">
       <a class="nav-item logout" routerLink="/login">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+        <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
           <polyline points="16 17 21 12 16 7"></polyline>
@@ -60,19 +61,25 @@
   </aside>
 
   <!-- Área de Conteúdo Central/Direita -->
-  <main class="main-content">
-    <h2 class="page-title">Painel da Coordenação - Análise de Justificativas</h2>
+  <main id="conteudo-principal" class="main-content" tabindex="-1">
+    <h1 class="page-title">Painel da Coordenação - Análise de Justificativas</h1>
 
-    <div *ngIf="justificativas.length === 0" class="alerta-vazio">
+    <div *ngIf="justificativas.length === 0" class="alerta-vazio" role="status">
       Nenhuma justificativa enviada até o momento.
     </div>
 
     <!-- Grid Responsivo para os Cartões -->
-    <div class="lista-cards" *ngIf="justificativas.length > 0">
-      <div class="card-justificativa" *ngFor="let item of justificativas">
+    <section class="lista-cards" *ngIf="justificativas.length > 0" aria-label="Lista de justificativas para análise">
+      <article 
+        class="card-justificativa" 
+        *ngFor="let item of justificativas"
+        [attr.aria-labelledby]="'titulo-justificativa-' + item.id">
+        
         <div class="header-card">
-          <h3>{{ item.tipoJustificativa }}</h3>
-          <span class="badge" [ngClass]="item.status.toLowerCase()">{{ item.status }}</span>
+          <h2 [id]="'titulo-justificativa-' + item.id">{{ item.tipoJustificativa }}</h2>
+          <span class="badge" [ngClass]="item.status.toLowerCase()">
+            <span class="sr-only">Status: </span>{{ item.status }}
+          </span>
         </div>
 
         <div class="corpo-card">
@@ -81,8 +88,14 @@
           <p class="meta-envio">Enviado em: {{ item.dataEnvio | date:'dd/MM/yyyy HH:mm' }}</p>
 
           <div *ngIf="item.arquivoBase64" class="area-anexo">
-            <a [href]="item.arquivoBase64" [download]="item.nomeArquivo || 'comprovante'" target="_blank" class="btn-anexo">
-              📎 Abrir Anexo ({{ item.nomeArquivo }})
+            <a 
+              [href]="item.arquivoBase64" 
+              [download]="item.nomeArquivo || 'comprovante'" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="btn-anexo"
+              [attr.aria-label]="'Abrir ou baixar anexo ' + (item.nomeArquivo || 'comprovante') + ' (abre em nova aba)'">
+              <span aria-hidden="true">📎</span> Abrir Anexo ({{ item.nomeArquivo }})
             </a>
           </div>
         </div>
@@ -97,10 +110,18 @@
           </textarea>
 
           <div class="botoes">
-            <button class="btn-deferir" (click)="responder(item.id, 'Aprovada')">
+            <button 
+              type="button"
+              class="btn-deferir" 
+              (click)="responder(item.id, 'Aprovada')"
+              [attr.aria-label]="'Deferir justificativa de ' + item.tipoJustificativa + ' da data ' + (item.dataFalta | date:'dd/MM/yyyy')">
               Deferir (Aprovar)
             </button>
-            <button class="btn-indeferir" (click)="responder(item.id, 'Indeferida')">
+            <button 
+              type="button"
+              class="btn-indeferir" 
+              (click)="responder(item.id, 'Indeferida')"
+              [attr.aria-label]="'Indeferir justificativa de ' + item.tipoJustificativa + ' da data ' + (item.dataFalta | date:'dd/MM/yyyy')">
               Indeferir (Recusar)
             </button>
           </div>
@@ -110,8 +131,8 @@
         <div class="parecer-registrado" *ngIf="item.status !== 'Em Revisão'">
           <p><strong>Parecer da Coordenação:</strong> {{ item.observacaoCoordenacao || 'Sem parecer registrado.' }}</p>
         </div>
-      </div>
-    </div>
+      </article>
+    </section>
   </main>
 
 </div>

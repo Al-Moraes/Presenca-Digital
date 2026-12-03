@@ -12,7 +12,7 @@ export const adminGuard: CanActivateFn = () => {
     }
 
     if(!authFacade.admin()) {
-        return router.createUrlTree(['/admin'])
+        return router.createUrlTree(['/home-adm'])
     }
 
     return true;
