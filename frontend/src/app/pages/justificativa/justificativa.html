@@ -1,6 +1,9 @@
 <div class="app-layout">
-  <!-- Link rápido para pular o menu lateral via teclado -->
-  <a href="#conteudo-principal" class="sr-only">Pular para o conteúdo principal</a>
+
+  <!-- LINK DE ACESSIBILIDADE -->
+  <a href="#conteudo-principal" class="sr-only">
+    Pular para o conteúdo principal
+  </a>
 
   <!-- MENU LATERAL -->
   <aside class="sidebar" aria-label="Barra lateral de navegação">
@@ -77,10 +80,13 @@
       </header>
 
       <!-- FORMULÁRIO -->
-      <form class="conteudo" (ngSubmit)="enviarJustificativa()" novalidate>
+      <form class="conteudo"
+            (ngSubmit)="enviarJustificativa()"
+            novalidate>
 
         <!-- TIPO DE JUSTIFICATIVA -->
         <div class="campo">
+
           <label for="tipo">Tipo de Justificativa</label>
 
           <select
@@ -88,9 +94,11 @@
             name="tipoJustificativa"
             aria-required="true"
             [(ngModel)]="tipoJustificativa"
-            (change)="selecionarOutro()">
+            (ngModelChange)="alterarTipoJustificativa()">
 
-            <option value="" disabled>Selecione o tipo</option>
+            <option value="" disabled>
+              Selecione o tipo
+            </option>
 
             <option
               *ngFor="let tipo of tiposJustificativa"
@@ -99,6 +107,40 @@
             </option>
 
           </select>
+
+        </div>
+
+        <!-- ASSUNTOS PESSOAIS -->
+        <div class="campo"
+             *ngIf="tipoJustificativa === 'Assuntos Pessoais'">
+
+          <label for="assuntoPessoal">
+            Selecione o assunto
+          </label>
+
+          <select
+            id="assuntoPessoal"
+            name="assuntoPessoal"
+            [(ngModel)]="assuntoPessoal"
+            required>
+
+            <option value="" disabled>
+              Selecione uma opção
+            </option>
+
+            <option
+              *ngFor="let assunto of assuntosPessoais"
+              [value]="assunto">
+              {{ assunto }}
+            </option>
+
+          </select>
+
+          <small>
+            Escolha apenas uma opção. Não é necessário apresentar
+            documento comprobatório para esta categoria.
+          </small>
+
         </div>
 
         <!-- OUTRA JUSTIFICATIVA -->
@@ -110,6 +152,7 @@
           </label>
 
           <div class="campo-outro">
+
             <input
               id="outraJustificativa"
               name="outraJustificativa"
@@ -123,28 +166,33 @@
               (click)="adicionarOutraJustificativa()">
               Adicionar
             </button>
+
           </div>
 
-          <!-- MOSTRAR A JUSTIFICATIVA ADICIONADA -->
           <p
             class="motivo-adicionado"
             role="status"
             aria-live="polite"
             *ngIf="descricaoOutro">
+
             <strong>Justificativa adicionada:</strong>
             {{ descricaoOutro }}
+
           </p>
 
         </div>
 
         <!-- DATA DA FALTA -->
         <div class="campo">
+
           <label for="data">Data da Falta</label>
+
           <span id="dica-data" class="sr-only">
             Selecione apenas dias úteis dentro dos últimos 14 dias.
           </span>
 
           <div class="campo-data">
+
             <input
               id="data"
               name="dataFalta"
@@ -155,12 +203,28 @@
               [max]="maxData"
               [(ngModel)]="dataFalta"
               (change)="validarData()">
+
           </div>
+
         </div>
 
         <!-- DOCUMENTO -->
         <div class="campo">
-          <label id="label-documento" for="arquivo">Documento</label>
+
+          <label id="label-documento" for="arquivo">
+            Documento
+            <span *ngIf="tipoJustificativa === 'Assuntos Pessoais'">
+              (opcional)
+            </span>
+            <span *ngIf="tipoJustificativa !== 'Assuntos Pessoais'">
+              (obrigatório)
+            </span>
+          </label>
+
+          <!-- AVISO DE DOCUMENTO OPCIONAL -->
+          <p *ngIf="tipoJustificativa === 'Assuntos Pessoais'">
+            O envio de documento é opcional para assuntos pessoais.
+          </p>
 
           <div class="area-upload"
                role="region"
@@ -175,38 +239,66 @@
               (change)="selecionarArquivo($event)"
               hidden>
 
-            <ng-container *ngIf="!arquivoSelecionado && !arquivoBase64Atual">
-              <div class="icone-upload" aria-hidden="true">📄</div>
+            <!-- SEM ARQUIVO -->
+            <ng-container
+              *ngIf="!arquivoSelecionado && !arquivoBase64Atual">
 
-              <p>Clique para anexar ou arraste o arquivo aqui</p>
-              <span id="upload-instrucoes">PDF, JPG ou PNG até 10 MB</span>
+              <div class="icone-upload" aria-hidden="true">
+                📄
+              </div>
+
+              <p>
+                Clique para anexar ou arraste o arquivo aqui
+              </p>
+
+              <span id="upload-instrucoes">
+                PDF, JPG ou PNG até 10 MB
+              </span>
 
               <button
                 type="button"
                 class="btn-anexar"
                 aria-describedby="upload-instrucoes"
                 (click)="arquivoInput.click()">
+
                 Selecionar arquivo
+
               </button>
+
             </ng-container>
 
-            <ng-container *ngIf="arquivoSelecionado || arquivoBase64Atual">
-              <div class="arquivo-info" role="status" aria-live="polite">
-                <div class="icone-arquivo" aria-hidden="true">📎</div>
+            <!-- ARQUIVO ANEXADO -->
+            <ng-container
+              *ngIf="arquivoSelecionado || arquivoBase64Atual">
+
+              <div class="arquivo-info"
+                   role="status"
+                   aria-live="polite">
+
+                <div class="icone-arquivo" aria-hidden="true">
+                  📎
+                </div>
 
                 <div class="dados-arquivo">
+
                   <strong>{{ nomeArquivo }}</strong>
+
                   <span>
-                    {{ arquivoSelecionado ? (arquivoSelecionado.size / 1024 / 1024).toFixed(2) : '0.00' }} MB
+                    {{ arquivoSelecionado
+                      ? (arquivoSelecionado.size / 1024 / 1024).toFixed(2)
+                      : '0.00' }} MB
                   </span>
+
                 </div>
-                
+
                 <button
                   type="button"
                   class="btn-anexar"
                   [attr.aria-label]="'Trocar documento anexado: ' + nomeArquivo"
                   (click)="arquivoInput.click()">
+
                   Trocar documento
+
                 </button>
 
                 <button
@@ -215,16 +307,22 @@
                   class="btn-remover"
                   (click)="removerArquivo()"
                   [attr.aria-label]="'Remover arquivo ' + nomeArquivo">
+
                   <span aria-hidden="true">✕</span>
+
                 </button>
+
               </div>
+
             </ng-container>
 
           </div>
+
         </div>
 
         <!-- OBSERVAÇÕES -->
         <div class="campo">
+
           <label for="observacoes">
             Observações <span>(opcional)</span>
           </label>
@@ -235,26 +333,44 @@
             [(ngModel)]="observacoes"
             placeholder="Digite suas observações...">
           </textarea>
+
         </div>
 
         <!-- MENSAGEM DE ERRO -->
-        <div class="mensagem erro" role="alert" aria-live="assertive" *ngIf="mensagemErro">
-          <span aria-hidden="true">⚠</span> {{ mensagemErro }}
+        <div
+          class="mensagem erro"
+          role="alert"
+          aria-live="assertive"
+          *ngIf="mensagemErro">
+
+          <span aria-hidden="true">⚠</span>
+          {{ mensagemErro }}
+
         </div>
 
         <!-- MENSAGEM DE SUCESSO -->
-        <div class="mensagem sucesso" role="status" aria-live="polite" *ngIf="mensagemSucesso">
-          <span aria-hidden="true">✓</span> {{ mensagemSucesso }}
+        <div
+          class="mensagem sucesso"
+          role="status"
+          aria-live="polite"
+          *ngIf="mensagemSucesso">
+
+          <span aria-hidden="true">✓</span>
+          {{ mensagemSucesso }}
+
         </div>
 
         <!-- ENVIAR -->
         <button
           type="submit"
           class="btn-enviar">
+
           Enviar Justificativa
+
         </button>
 
       </form>
+
     </div>
 
   </main>

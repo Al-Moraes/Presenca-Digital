@@ -17,15 +17,60 @@ export class Justificativa implements OnInit {
   minData: string = '';
   maxData: string = '';
 
-  justificativaEmEdicao:any = null;
-  arquivoBase64Atual='';
+  justificativaEmEdicao: any = null;
+  arquivoBase64Atual = '';
 
   constructor(
     private router: Router,
     private justificativaService: JustificativaService
   ) {}
 
+  // TIPOS DE JUSTIFICATIVA
+  tiposJustificativa = [
+    'Atestado Médico',
+    'Compromisso Familiar',
+    'Projeto Fora da Escola',
+    'Aulas Extra Curriculares',
+    'Greve de Ônibus',
+    'Perda do Ônibus',
+    'Falecimento de Parente',
+    'Assuntos Pessoais',
+    'Outros'
+  ];
+
+  tipoJustificativa = '';
+
+  // ASSUNTOS PESSOAIS
+  assuntosPessoais = [
+    'Ciclo menstrual (incluindo cólicas intensas)',
+    'Luto e perda recente (pais, irmãos e avós)',
+    'Problemas familiares delicados',
+    'Questões emocionais e psicológicas',
+    'Mal-estar físico',
+    'Emergência pessoal',
+    'Acompanhamento de familiar em situação emergencial',
+    'Situações pessoais delicadas'
+  ];
+
+  assuntoPessoal = '';
+
+  // OUTROS
+  outraJustificativa = '';
+  descricaoOutro = '';
+
+  // OBSERVAÇÕES
+  observacoes = '';
+
+  // ARQUIVOS
+  arquivoSelecionado: File | null = null;
+  nomeArquivo = '';
+
+  // MENSAGENS
+  mensagemErro = '';
+  mensagemSucesso = '';
+
   ngOnInit(): void {
+
     const hoje = new Date();
 
     this.maxData = this.formatarDataIso(hoje);
@@ -35,36 +80,65 @@ export class Justificativa implements OnInit {
 
     this.minData = this.formatarDataIso(limitePassado);
 
-    this.justificativaEmEdicao = history.state?.justificativaEditar;
+    // VERIFICA SE ESTÁ EDITANDO UMA JUSTIFICATIVA
+    this.justificativaEmEdicao =
+      history.state?.justificativaEditar;
 
-if (this.justificativaEmEdicao) {
-  const j = this.justificativaEmEdicao;
+    if (this.justificativaEmEdicao) {
 
-  this.tipoJustificativa = j.tipoJustificativa;
-  this.dataFalta = j.dataFalta?.substring(0, 10);
-  this.observacoes = j.observacoes;
-  this.nomeArquivo = j.nomeArquivo;
-  this.arquivoBase64Atual = j.arquivoBase64 ||'';
-  this.descricaoOutro = j.descricaoOutro || '';
-}
+      const j = this.justificativaEmEdicao;
 
+      this.tipoJustificativa = j.tipoJustificativa;
+      this.dataFalta = j.dataFalta?.substring(0, 10) || '';
+      this.observacoes = j.observacoes || '';
+      this.nomeArquivo = j.nomeArquivo || '';
+      this.arquivoBase64Atual = j.arquivoBase64 || '';
+      this.descricaoOutro = j.descricaoOutro || '';
+
+      // RECUPERAR ASSUNTO PESSOAL NA EDIÇÃO
+      this.assuntoPessoal =
+        j.assuntoPessoal ||
+        (j.tipoJustificativa === 'Assuntos Pessoais'
+          ? j.motivo || ''
+          : '');
+    }
   }
 
+  // ALTERAÇÃO DO TIPO DE JUSTIFICATIVA
+  alterarTipoJustificativa(): void {
+
+    this.mensagemErro = '';
+
+    this.assuntoPessoal = '';
+    this.descricaoOutro = '';
+    this.outraJustificativa = '';
+  }
+
+  // VALIDAÇÃO DA DATA
   validarData(): void {
+
     if (!this.dataFalta) return;
 
-    const [ano, mes, dia] = this.dataFalta.split('-').map(Number);
-    const dataSelecionada = new Date(ano, mes - 1, dia);
+    const [ano, mes, dia] =
+      this.dataFalta.split('-').map(Number);
+
+    const dataSelecionada =
+      new Date(ano, mes - 1, dia);
 
     const diaSemana = dataSelecionada.getDay();
 
     if (diaSemana === 0 || diaSemana === 6) {
-      alert('Selecione apenas dias úteis / letivos (segunda a sexta-feira).');
+
+      alert(
+        'Selecione apenas dias úteis / letivos (segunda a sexta-feira).'
+      );
+
       this.dataFalta = '';
     }
   }
 
   private formatarDataIso(data: Date): string {
+
     const ano = data.getFullYear();
     const mes = String(data.getMonth() + 1).padStart(2, '0');
     const dia = String(data.getDate()).padStart(2, '0');
@@ -76,29 +150,9 @@ if (this.justificativaEmEdicao) {
     this.router.navigate(['/home']);
   }
 
-  tiposJustificativa = [
-    'Atestado Médico',
-    'Compromisso Familiar',
-    'Projeto Fora da Escola',
-    'Aulas Extra Curriculares',
-    'Greve de Ônibus',
-    'Perda do Ônibus',
-    'Falecimento de Parente',
-    'Outros'
-  ];
-
-  tipoJustificativa = '';
-  outraJustificativa = '';
-  descricaoOutro = '';
-  observacoes = '';
-
-  arquivoSelecionado: File | null = null;
-  nomeArquivo = '';
-
-  mensagemErro = '';
-  mensagemSucesso = '';
-
+  // OUTROS
   selecionarOutro(): void {
+
     this.mensagemErro = '';
     this.outraJustificativa = '';
     this.descricaoOutro = '';
@@ -109,21 +163,20 @@ if (this.justificativaEmEdicao) {
     const justificativa = this.outraJustificativa.trim();
 
     if (!justificativa) {
+
       this.mensagemErro =
         'Digite uma justificativa antes de adicionar.';
+
       return;
     }
 
-    // Guarda a descrição digitada
     this.descricaoOutro = justificativa;
-
-    // Mantém o tipo como Outros
     this.tipoJustificativa = 'Outros';
-
     this.outraJustificativa = '';
     this.mensagemErro = '';
   }
 
+  // SELECIONAR ARQUIVO
   selecionarArquivo(event: Event): void {
 
     const input = event.target as HTMLInputElement;
@@ -141,6 +194,7 @@ if (this.justificativaEmEdicao) {
     ];
 
     if (!tiposPermitidos.includes(arquivo.type)) {
+
       this.mensagemErro =
         'Formato inválido. Envie um arquivo PDF, JPG ou PNG.';
 
@@ -149,6 +203,7 @@ if (this.justificativaEmEdicao) {
     }
 
     if (arquivo.size > 10 * 1024 * 1024) {
+
       this.mensagemErro =
         'O arquivo não pode ter mais de 10 MB.';
 
@@ -161,11 +216,15 @@ if (this.justificativaEmEdicao) {
     this.mensagemErro = '';
   }
 
+  // REMOVER ARQUIVO
   removerArquivo(): void {
+
     this.arquivoSelecionado = null;
     this.nomeArquivo = '';
+    this.arquivoBase64Atual = '';
   }
 
+  // CONVERTER ARQUIVO PARA BASE64
   private converterArquivoParaBase64(
     file: File
   ): Promise<string> {
@@ -187,84 +246,96 @@ if (this.justificativaEmEdicao) {
     });
   }
 
+  // ENVIAR JUSTIFICATIVA
   async enviarJustificativa(): Promise<void> {
 
     this.mensagemErro = '';
     this.mensagemSucesso = '';
 
+    // VERIFICAR TIPO
     if (!this.tipoJustificativa) {
+
       this.mensagemErro =
         'Selecione o tipo de justificativa.';
+
       return;
     }
 
-    // Verifica se Outros possui descrição
+    // VERIFICAR OUTROS
     if (
       this.tipoJustificativa === 'Outros' &&
       !this.descricaoOutro.trim()
     ) {
+
       this.mensagemErro =
         'Informe qual é a sua justificativa.';
+
       return;
     }
 
+    // VERIFICAR ASSUNTOS PESSOAIS
+    if (
+      this.tipoJustificativa === 'Assuntos Pessoais' &&
+      !this.assuntoPessoal
+    ) {
+
+      this.mensagemErro =
+        'Selecione um assunto pessoal.';
+
+      return;
+    }
+
+    // VERIFICAR DATA
     if (!this.dataFalta) {
+
       this.mensagemErro =
         'Selecione a data da falta.';
+
       return;
     }
 
-    if (!this.arquivoSelecionado && !this.arquivoBase64Atual) {
+    // DOCUMENTO OBRIGATÓRIO, EXCETO ASSUNTOS PESSOAIS
+    if (
+      this.tipoJustificativa !== 'Assuntos Pessoais' &&
+      !this.arquivoSelecionado &&
+      !this.arquivoBase64Atual
+    ) {
+
       this.mensagemErro =
         'Anexe um documento para continuar.';
+
       return;
     }
 
     try {
-let arquivoBase64 = this.arquivoBase64Atual;
 
-if (this.arquivoSelecionado) {
-  arquivoBase64 = await this.converterArquivoParaBase64(
-    this.arquivoSelecionado
-  );
-}
+      let arquivoBase64 = this.arquivoBase64Atual;
 
-const dados = {
-  tipoJustificativa: this.tipoJustificativa,
+      if (this.arquivoSelecionado) {
 
-  motivo: this.tipoJustificativa === 'Outros'
-    ? this.descricaoOutro.trim()
-    : this.tipoJustificativa,
+        arquivoBase64 =
+          await this.converterArquivoParaBase64(
+            this.arquivoSelecionado
+          );
+      }
 
-  dataFalta: this.dataFalta,
-  observacoes: this.observacoes,
-
-  nomeArquivo: this.arquivoSelecionado
-    ? this.arquivoSelecionado.name
-    : this.nomeArquivo,
-
-  arquivoBase64: arquivoBase64,
-  descricaoOutro: this.descricaoOutro
-};
-
-if (this.justificativaEmEdicao) {
-  this.justificativaService.atualizarJustificativa(
-    this.justificativaEmEdicao.id,
-    dados
-  );
-} else {
-  this.justificativaService.adicionarJustificativa(dados);
-}
-
-      // SALVAR JUSTIFICATIVA
-     ({
+      // ORGANIZAR E SALVAR OS DADOS
+      const dados = {
 
         tipoJustificativa: this.tipoJustificativa,
 
-        // Salva a descrição digitada quando selecionar Outros
-        motivo: this.tipoJustificativa === 'Outros'
-          ? this.descricaoOutro.trim()
-          : this.tipoJustificativa,
+        motivo:
+          this.tipoJustificativa === 'Outros'
+            ? this.descricaoOutro.trim()
+            : this.tipoJustificativa === 'Assuntos Pessoais'
+              ? this.assuntoPessoal
+              : this.tipoJustificativa,
+
+        // CAMPO PRINCIPAL DA ALTERAÇÃO
+        assuntoPessoal:
+          this.tipoJustificativa === 'Assuntos Pessoais'
+            ? this.assuntoPessoal
+            : '',
 
         dataFalta: this.dataFalta,
 
@@ -272,23 +343,40 @@ if (this.justificativaEmEdicao) {
 
         nomeArquivo: this.nomeArquivo,
 
-        arquivoBase64: this.arquivoBase64Atual
+        arquivoBase64: arquivoBase64,
 
-      } as Parameters<
-        JustificativaService['adicionarJustificativa']
-      >[0]);
+        descricaoOutro: this.descricaoOutro
+
+      };
+
+      // ATUALIZAR OU ADICIONAR
+      if (this.justificativaEmEdicao) {
+
+        this.justificativaService.atualizarJustificativa(
+          this.justificativaEmEdicao.id,
+          dados
+        );
+
+      } else {
+
+        this.justificativaService.adicionarJustificativa(
+          dados
+        );
+      }
 
       this.mensagemSucesso =
         'Justificativa enviada com sucesso para a Coordenação!';
 
       // LIMPAR CAMPOS
       this.tipoJustificativa = '';
+      this.assuntoPessoal = '';
       this.outraJustificativa = '';
       this.descricaoOutro = '';
       this.dataFalta = '';
       this.observacoes = '';
       this.arquivoSelecionado = null;
       this.nomeArquivo = '';
+      this.arquivoBase64Atual = '';
 
       this.router.navigate(['/solicitacoes']);
 

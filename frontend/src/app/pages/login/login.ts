@@ -8,7 +8,7 @@ import { AuthFacade } from '../../core/facades/auth.facade';
 import { inject } from '@angular/core';
 
 @Component({
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

@@ -1,13 +1,11 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Justificativa, StatusJustificativa } from '../../models/justificativa';
 import { JustificativaService } from '../../services/justificativa';
-import { computed } from '@angular/core';
 import { AuthFacade } from '../../core/facades/auth.facade';
 import { Router, RouterLink } from '@angular/router';
-import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-admin',
@@ -17,39 +15,76 @@ import { inject } from '@angular/core';
   styleUrls: ['./admin.css']
 })
 export class Admin implements OnInit, OnDestroy {
+
   justificativas: Justificativa[] = [];
+
   observacoes: { [key: number]: string } = {};
+
   private inscricao!: Subscription;
 
-  constructor(private justificativaService: JustificativaService) {}
+  constructor(
+    private justificativaService: JustificativaService
+  ) {}
 
   ngOnInit(): void {
-    // Escuta em tempo real todas as alterações do LocalStorage
-    this.inscricao = this.justificativaService.getJustificativas().subscribe(dados => {
-      this.justificativas = dados;
-    });
+
+    // RECEBER AS JUSTIFICATIVAS
+    this.inscricao = this.justificativaService
+      .getJustificativas()
+      .subscribe(dados => {
+
+        this.justificativas = dados.map(item => ({
+
+          ...item,
+
+          // RECUPERAR O ASSUNTO PESSOAL
+          assuntoPessoal:
+            item.assuntoPessoal ||
+            (
+              item.tipoJustificativa === 'Assuntos Pessoais'
+                ? item.motivo || ''
+                : ''
+            )
+
+        }));
+
+      });
   }
 
-  responder(id: number, status: StatusJustificativa): void {
+  // RESPONDER JUSTIFICATIVA
+  responder(
+    id: number,
+    status: StatusJustificativa
+  ): void {
+
     const parecer = this.observacoes[id] || '';
-    
-    this.justificativaService.responderJustificativa(id, status, parecer);
-    
+
+    this.justificativaService.responderJustificativa(
+      id,
+      status,
+      parecer
+    );
+
     delete this.observacoes[id];
   }
 
+  // ENCERRAR INSCRIÇÃO
   ngOnDestroy(): void {
+
     if (this.inscricao) {
       this.inscricao.unsubscribe();
     }
   }
 
+  // AUTENTICAÇÃO
   private authFacade = inject(AuthFacade);
+
   private router = inject(Router);
 
   usuarioAtual = this.authFacade.usuarioAtual;
 
-   mensagemPerfil = computed(() => {
+  mensagemPerfil = computed(() => {
+
     const usuario = this.usuarioAtual();
 
     if (!usuario) {
@@ -59,9 +94,11 @@ export class Admin implements OnInit, OnDestroy {
     return `Usuário autenticado como ${usuario.perfil}.`;
   });
 
-  sair() {
+  // SAIR
+  sair(): void {
 
     this.authFacade.sair();
+
     this.router.navigateByUrl('/login');
   }
 }

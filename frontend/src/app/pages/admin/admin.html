@@ -1,9 +1,13 @@
 <div class="container-admin">
-  <!-- Link rápido para pular o menu lateral via teclado -->
-  <a href="#conteudo-principal" class="sr-only">Pular para o conteúdo principal</a>
 
-  <!-- Menu Lateral Fixo à Esquerda -->
+  <!-- LINK DE ACESSIBILIDADE -->
+  <a href="#conteudo-principal" class="sr-only">
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- MENU LATERAL -->
   <aside class="sidebar" aria-label="Barra lateral de navegação">
+
     <div class="sidebar-header">
       <a routerLink="/home-adm" aria-label="Presença Digital - Ir para a página inicial">
         <img
@@ -58,81 +62,161 @@
         <span>Sair</span>
       </a>
     </div>
+
   </aside>
 
-  <!-- Área de Conteúdo Central/Direita -->
+  <!-- CONTEÚDO PRINCIPAL -->
   <main id="conteudo-principal" class="main-content" tabindex="-1">
-    <h1 class="page-title">Painel da Coordenação - Análise de Justificativas</h1>
 
-    <div *ngIf="justificativas.length === 0" class="alerta-vazio" role="status">
+    <h1 class="page-title">
+      Painel da Coordenação - Análise de Justificativas
+    </h1>
+
+    <div *ngIf="justificativas.length === 0"
+         class="alerta-vazio"
+         role="status">
+
       Nenhuma justificativa enviada até o momento.
+
     </div>
 
-    <!-- Grid Responsivo para os Cartões -->
-    <section class="lista-cards" *ngIf="justificativas.length > 0" aria-label="Lista de justificativas para análise">
-      <article 
-        class="card-justificativa" 
+    <!-- LISTA DE JUSTIFICATIVAS -->
+    <section
+      class="lista-cards"
+      *ngIf="justificativas.length > 0"
+      aria-label="Lista de justificativas para análise">
+
+      <article
+        class="card-justificativa"
         *ngFor="let item of justificativas"
         [attr.aria-labelledby]="'titulo-justificativa-' + item.id">
-        
+
+        <!-- CABEÇALHO DO CARD -->
         <div class="header-card">
-          <h2 [id]="'titulo-justificativa-' + item.id">{{ item.tipoJustificativa }}</h2>
+
+          <h2 [id]="'titulo-justificativa-' + item.id">
+            {{ item.tipoJustificativa }}
+          </h2>
+
           <span class="badge" [ngClass]="item.status.toLowerCase()">
-            <span class="sr-only">Status: </span>{{ item.status }}
+            <span class="sr-only">Status: </span>
+            {{ item.status }}
           </span>
+
         </div>
 
+        <!-- INFORMAÇÕES DA JUSTIFICATIVA -->
         <div class="corpo-card">
-          <p><strong>Data da Falta:</strong> {{ item.dataFalta | date:'dd/MM/yyyy' }}</p>
-          <p><strong>Observações do Aluno:</strong> {{ item.observacoes || 'Nenhuma observação informada.' }}</p>
-          <p class="meta-envio">Enviado em: {{ item.dataEnvio | date:'dd/MM/yyyy HH:mm' }}</p>
 
+          <p>
+            <strong>Data da Falta:</strong>
+            {{ item.dataFalta | date:'dd/MM/yyyy' }}
+          </p>
+
+          <!-- ASSUNTO ESPECÍFICO DE ASSUNTOS PESSOAIS -->
+           <div *ngIf="item.tipoJustificativa === 'Assuntos Pessoais'">
+          <p>
+            <strong>Assunto informado pelo aluno:</strong>
+            {{ item.assuntoPessoal || item.motivo || 'Não informado' }}
+          </p>
+          </div>
+
+          <p>
+            <strong>Observações do Aluno:</strong>
+            {{ item.observacoes || 'Nenhuma observação informada.' }}
+          </p>
+
+          <p class="meta-envio">
+            Enviado em:
+            {{ item.dataEnvio | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+
+          <!-- ANEXO -->
           <div *ngIf="item.arquivoBase64" class="area-anexo">
-            <a 
-              [href]="item.arquivoBase64" 
-              [download]="item.nomeArquivo || 'comprovante'" 
-              target="_blank" 
+
+            <a
+              [href]="item.arquivoBase64"
+              [download]="item.nomeArquivo || 'comprovante'"
+              target="_blank"
               rel="noopener noreferrer"
               class="btn-anexo"
               [attr.aria-label]="'Abrir ou baixar anexo ' + (item.nomeArquivo || 'comprovante') + ' (abre em nova aba)'">
-              <span aria-hidden="true">📎</span> Abrir Anexo ({{ item.nomeArquivo }})
+
+              <span aria-hidden="true">📎</span>
+              Abrir Anexo ({{ item.nomeArquivo }})
+
             </a>
+
           </div>
+
+          <!-- DOCUMENTO OPCIONAL -->
+          <p
+            *ngIf="item.tipoJustificativa === 'Assuntos Pessoais' && !item.arquivoBase64">
+
+            <strong>Documento:</strong>
+            Não anexado (opcional).
+
+          </p>
+
         </div>
 
-        <!-- Área de parecer da coordenação quando Em Revisão -->
-        <div class="acao-coordenacao" *ngIf="item.status === 'Em Revisão'">
-          <label [for]="'obs-' + item.id"><strong>Parecer da Coordenação:</strong></label>
-          <textarea 
-            [id]="'obs-' + item.id" 
-            [(ngModel)]="observacoes[item.id]" 
+        <!-- PARECER DA COORDENAÇÃO -->
+        <div
+          class="acao-coordenacao"
+          *ngIf="item.status === 'Em Revisão'">
+
+          <label [for]="'obs-' + item.id">
+            <strong>Parecer da Coordenação:</strong>
+          </label>
+
+          <textarea
+            [id]="'obs-' + item.id"
+            [(ngModel)]="observacoes[item.id]"
             placeholder="Escreva uma observação ou justificativa da decisão (opcional)...">
           </textarea>
 
           <div class="botoes">
-            <button 
+
+            <button
               type="button"
-              class="btn-deferir" 
+              class="btn-deferir"
               (click)="responder(item.id, 'Aprovada')"
               [attr.aria-label]="'Deferir justificativa de ' + item.tipoJustificativa + ' da data ' + (item.dataFalta | date:'dd/MM/yyyy')">
+
               Deferir (Aprovar)
+
             </button>
-            <button 
+
+            <button
               type="button"
-              class="btn-indeferir" 
+              class="btn-indeferir"
               (click)="responder(item.id, 'Indeferida')"
               [attr.aria-label]="'Indeferir justificativa de ' + item.tipoJustificativa + ' da data ' + (item.dataFalta | date:'dd/MM/yyyy')">
+
               Indeferir (Recusar)
+
             </button>
+
           </div>
+
         </div>
 
-        <!-- Exibição do parecer gravado caso já tenha sido avaliada -->
-        <div class="parecer-registrado" *ngIf="item.status !== 'Em Revisão'">
-          <p><strong>Parecer da Coordenação:</strong> {{ item.observacaoCoordenacao || 'Sem parecer registrado.' }}</p>
+        <!-- PARECER JÁ REGISTRADO -->
+        <div
+          class="parecer-registrado"
+          *ngIf="item.status !== 'Em Revisão'">
+
+          <p>
+            <strong>Parecer da Coordenação:</strong>
+            {{ item.observacaoCoordenacao || 'Sem parecer registrado.' }}
+          </p>
+
         </div>
+
       </article>
+
     </section>
+
   </main>
 
 </div>
