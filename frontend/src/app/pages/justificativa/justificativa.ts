@@ -28,12 +28,8 @@ export class Justificativa implements OnInit {
   // TIPOS DE JUSTIFICATIVA
   tiposJustificativa = [
     'Atestado Médico',
-    'Compromisso Familiar',
     'Projeto Fora da Escola',
     'Aulas Extra Curriculares',
-    'Greve de Ônibus',
-    'Perda do Ônibus',
-    'Falecimento de Parente',
     'Assuntos Pessoais',
     'Outros'
   ];
@@ -47,6 +43,7 @@ export class Justificativa implements OnInit {
     'Problemas familiares delicados',
     'Questões emocionais e psicológicas',
     'Mal-estar físico',
+    'Greve de Ônibus',
     'Emergência pessoal',
     'Acompanhamento de familiar em situação emergencial',
     'Situações pessoais delicadas'
