@@ -14,8 +14,12 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
         [attr.aria-expanded]="painelAberto()"
         aria-controls="painel-acessibilidade"
         aria-label="Abrir opções de acessibilidade visual">
-        <span aria-hidden="true">♿</span>
-        <span>Acessibilidade</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="4.5" r="1.8"/>
+          <path d="M5 8.5c4.7 1.3 9.3 1.3 14 0M12 9v5m0 0-3 6m3-6 3 6"/>
+        </svg>
+        <span class="a11y-label">Acessibilidade</span>
       </button>
 
       @if (painelAberto()) {
@@ -73,29 +77,41 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
   styles: [`
     .a11y-wrapper {
       position: fixed;
-      left: 16px;
-      bottom: 84px;
+      right: 16px;
+      bottom: 88px;
       z-index: 9998;
     }
+
+    /* Botão recolhido: só o ícone; expande ao passar o mouse ou focar com o teclado */
     .a11y-trigger {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      background-color: #1e293b;
+      gap: 10px;
+      width: 48px;
+      height: 48px;
+      padding: 0 12px;
+      box-sizing: border-box;
+      overflow: hidden;
+      white-space: nowrap;
+      background-color: #0b1f5c;
       color: #ffffff;
-      border: 1px solid #334155;
-      border-radius: 8px;
+      border: 2px solid #ffffff;
+      border-radius: 24px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(11, 31, 92, 0.3);
+      transition: width 0.25s ease, background-color 0.2s;
     }
-    .a11y-trigger:hover { background-color: #0f172a; }
+    .a11y-trigger svg { width: 20px; height: 20px; flex: none; }
+    .a11y-trigger:hover,
+    .a11y-trigger:focus-visible { width: 168px; background-color: #1558e8; }
+    .a11y-trigger:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+
     .a11y-panel {
       position: absolute;
-      bottom: 52px;
-      left: 0;
+      bottom: 60px;
+      right: 0;
       width: 265px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -152,8 +168,31 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
       font-weight: 600;
       cursor: pointer;
     }
+
+    /* ===== Modo escuro ===== */
     :host-context(html.a11y-modo-escuro) .a11y-panel { background: #1e293b; border-color: #475569; }
+    :host-context(html.a11y-modo-escuro) .a11y-header { border-bottom-color: #475569; }
+    :host-context(html.a11y-modo-escuro) .a11y-header h2 { color: #f1f5f9; }
+    :host-context(html.a11y-modo-escuro) .a11y-close { color: #cbd5e1; }
+    :host-context(html.a11y-modo-escuro) .a11y-group span { color: #cbd5e1; }
+    :host-context(html.a11y-modo-escuro) .a11y-font-controls button,
+    :host-context(html.a11y-modo-escuro) .a11y-opt-btn { background: #0f172a; border-color: #475569; color: #f1f5f9; }
+    :host-context(html.a11y-modo-escuro) .a11y-opt-btn[aria-pressed="true"] { background: #1e3a8a; border-color: #60a5fa; color: #ffffff; }
+    :host-context(html.a11y-modo-escuro) .a11y-reset { background: #450a0a; color: #fecaca; }
+
+    /* ===== Alto contraste ===== */
+    :host-context(html.a11y-alto-contraste) .a11y-trigger { background-color: #000000; color: #ffff00; border-color: #ffff00; }
+    :host-context(html.a11y-alto-contraste) .a11y-trigger:hover,
+    :host-context(html.a11y-alto-contraste) .a11y-trigger:focus-visible { background-color: #1a1a1a; }
     :host-context(html.a11y-alto-contraste) .a11y-panel { background: #000000; border: 2px solid #ffff00; }
+    :host-context(html.a11y-alto-contraste) .a11y-header { border-bottom-color: #ffff00; }
+    :host-context(html.a11y-alto-contraste) .a11y-header h2,
+    :host-context(html.a11y-alto-contraste) .a11y-group span { color: #ffffff; }
+    :host-context(html.a11y-alto-contraste) .a11y-close { color: #ffff00; }
+    :host-context(html.a11y-alto-contraste) .a11y-font-controls button,
+    :host-context(html.a11y-alto-contraste) .a11y-opt-btn { background: #000000; border: 1px solid #ffffff; color: #ffffff; }
+    :host-context(html.a11y-alto-contraste) .a11y-opt-btn[aria-pressed="true"] { background: #ffff00; border-color: #ffff00; color: #000000; }
+    :host-context(html.a11y-alto-contraste) .a11y-reset { background: #000000; border: 1px solid #ff9a9a; color: #ff9a9a; }
   `]
 })
 export class AcessibilidadeWidgetComponent implements OnInit {

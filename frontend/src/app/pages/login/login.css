@@ -1,17 +1,182 @@
+/* ===== Variáveis (modo normal) ===== */
+.login-container {
+  --bg-color: #f4f8ff;
+  --bg-image: linear-gradient(160deg, #e3eeff 0%, #f4f8ff 45%, #ffffff 100%);
+  --deco: block;
+  --sq-azul: #c3d8f8;
+  --sq-turquesa: #b0e6ec;
+  --sq-azul-forte: #aac7f4;
+  --sq-turquesa-forte: #9adde5;
+
+  --logo-bg: transparent;
+  --logo-pad: 0;
+
+  --titulo: #0b1f5c;
+  --subtitulo: #64748b;
+  --label: #0b1f5c;
+  --input-bg: #ffffff;
+  --input-texto: #0b1f5c;
+  --input-borda: #cbd5e1;
+  --input-borda-hover: #94a3b8;
+  --placeholder: #94a3b8;
+  --foco: #1558e8;
+  --foco-anel: rgba(21, 88, 232, 0.18);
+  --erro: #b91c1c;
+  --erro-borda: #e5484d;
+  --link: #1558e8;
+  --btn-bg: #1558e8;
+  --btn-bg-hover: #0f47c2;
+  --btn-texto: #ffffff;
+  --btn2-bg: #ffffff;
+  --btn2-bg-hover: #eff5ff;
+}
+
+/* ===== Modo escuro (classe a11y-modo-escuro no <html>, ativada pelo widget) ===== */
+:host-context(html.a11y-modo-escuro) .login-container {
+  --bg-color: #0b1220;
+  --bg-image: linear-gradient(160deg, #0b1220 0%, #0f172a 55%, #111c33 100%);
+  --deco: block;
+  --sq-azul: #172a52;
+  --sq-turquesa: #0f3a46;
+  --sq-azul-forte: #1e3a74;
+  --sq-turquesa-forte: #14505e;
+
+  --logo-bg: #ffffff;
+  --logo-pad: 14px 18px;
+
+  --titulo: #f1f5f9;
+  --subtitulo: #94a3b8;
+  --label: #e2e8f0;
+  --input-bg: #1e293b;
+  --input-texto: #f1f5f9;
+  --input-borda: #475569;
+  --input-borda-hover: #64748b;
+  --placeholder: #94a3b8;
+  --foco: #60a5fa;
+  --foco-anel: rgba(96, 165, 250, 0.3);
+  --erro: #fca5a5;
+  --erro-borda: #f87171;
+  --link: #60a5fa;
+  --btn-bg: #2563eb;
+  --btn-bg-hover: #1d4ed8;
+  --btn-texto: #ffffff;
+  --btn2-bg: #0f172a;
+  --btn2-bg-hover: #1e293b;
+}
+
+/* ===== Alto contraste (classe a11y-alto-contraste no <html>, ativada pelo widget) ===== */
+:host-context(html.a11y-alto-contraste) .login-container {
+  --bg-color: #000000;
+  --bg-image: none;
+  --deco: none;
+
+  --logo-bg: #ffffff;
+  --logo-pad: 14px 18px;
+
+  --titulo: #ffffff;
+  --subtitulo: #ffffff;
+  --label: #ffffff;
+  --input-bg: #000000;
+  --input-texto: #ffffff;
+  --input-borda: #ffffff;
+  --input-borda-hover: #ffff00;
+  --placeholder: #d1d5db;
+  --foco: #ffff00;
+  --foco-anel: rgba(255, 255, 0, 0.45);
+  --erro: #ff9a9a;
+  --erro-borda: #ff9a9a;
+  --link: #ffff00;
+  --btn-bg: #ffff00;
+  --btn-bg-hover: #ffffff;
+  --btn-texto: #000000;
+  --btn2-bg: #000000;
+  --btn2-bg-hover: #1a1a1a;
+}
+
+/* Preferência de contraste do sistema operacional/navegador */
+@media (prefers-contrast: more) {
+  .login-container {
+    --bg-color: #000000;
+    --bg-image: none;
+    --deco: none;
+    --logo-bg: #ffffff;
+    --logo-pad: 14px 18px;
+    --titulo: #ffffff;
+    --subtitulo: #ffffff;
+    --label: #ffffff;
+    --input-bg: #000000;
+    --input-texto: #ffffff;
+    --input-borda: #ffffff;
+    --input-borda-hover: #ffff00;
+    --placeholder: #d1d5db;
+    --foco: #ffff00;
+    --foco-anel: rgba(255, 255, 0, 0.45);
+    --erro: #ff9a9a;
+    --erro-borda: #ff9a9a;
+    --link: #ffff00;
+    --btn-bg: #ffff00;
+    --btn-bg-hover: #ffffff;
+    --btn-texto: #000000;
+    --btn2-bg: #000000;
+    --btn2-bg-hover: #1a1a1a;
+  }
+}
+
+@media (forced-colors: active) {
+  .login-container::before,
+  .login-container::after,
+  .login-card::before,
+  .login-card::after {
+    display: none;
+  }
+}
+
 /* Contentor principal (centraliza o ecrã) */
 .login-container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #f8f9fa;
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
   padding: 20px;
   box-sizing: border-box;
   font-family: 'Inter', sans-serif;
 }
 
+/* Quadrados decorativos nos cantos do fundo */
+.login-container::before,
+.login-container::after {
+  content: "";
+  display: var(--deco);
+  position: absolute;
+  z-index: -1;
+}
+
+.login-container::before {
+  top: -60px;
+  left: -60px;
+  width: 230px;
+  height: 230px;
+  border-radius: 32px;
+  background: var(--sq-azul);
+}
+
+.login-container::after {
+  bottom: -80px;
+  right: -60px;
+  width: 270px;
+  height: 270px;
+  border-radius: 36px;
+  background: var(--sq-turquesa);
+}
+
 /* Cartão central */
 .login-card {
+  position: relative;
   background-color: transparent;
   border-radius: 12px;
   padding: 40px 32px;
@@ -24,7 +189,34 @@
   text-align: center;
 }
 
-/* Logótipo */
+/* Quadradinhos menores perto do formulário, como os pixels da logo */
+.login-card::before,
+.login-card::after {
+  content: "";
+  display: var(--deco);
+  position: absolute;
+  z-index: -1;
+  border-radius: 10px;
+}
+
+.login-card::before {
+  top: 20px;
+  left: -130px;
+  width: 60px;
+  height: 60px;
+  background: var(--sq-turquesa-forte);
+}
+
+.login-card::after {
+  bottom: 60px;
+  right: -120px;
+  width: 48px;
+  height: 48px;
+  background: var(--sq-azul-forte);
+}
+
+/* Logótipo (ganha uma base clara nos modos escuro e alto contraste,
+   porque o texto "Presença" da logo é azul escuro) */
 .logo-container {
   margin-bottom: 20px;
 }
@@ -32,22 +224,26 @@
 .logo {
   max-width: 340px;
   height: auto;
+  box-sizing: border-box;
+  background: var(--logo-bg);
+  padding: var(--logo-pad);
+  border-radius: 16px;
 }
 
 /* Títulos */
 .title {
-  font-size: 30px;
-  font-weight: 800;
-  color: #000000;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--titulo);
   margin: 0 0 6px 0;
   letter-spacing: -0.5px;
 }
 
 .subtitle {
   font-size: 14px;
-  color: #222222;
+  color: var(--subtitulo);
   margin: 0 0 36px 0;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Formulário e Campos */
@@ -64,35 +260,59 @@
   flex-direction: column;
 }
 
+.form-group p {
+  margin: 0;
+}
+
 .form-group label {
   font-size: 13px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--label);
+  margin-bottom: 6px;
 }
 
 .form-group input {
   width: 100%;
   padding: 12px 14px;
-  border: 1.5px solid #4f70e7;
-  border-radius: 4px;
+  border: 1.5px solid var(--input-borda);
+  border-radius: 6px;
   font-size: 14px;
   outline: none;
   box-sizing: border-box;
-  color: #333333;
+  color: var(--input-texto);
+  background-color: var(--input-bg);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.form-group input::placeholder {
+  color: var(--placeholder);
+}
+
+.form-group input:hover {
+  border-color: var(--input-borda-hover);
+}
+
 .form-group input:focus {
-  border-color: #3b5bdb;
-  box-shadow: 0 0 0 3px rgba(79, 112, 231, 0.15);
+  border-color: var(--foco);
+  box-shadow: 0 0 0 3px var(--foco-anel);
+}
+
+.form-group input[aria-invalid="true"] {
+  border-color: var(--erro-borda);
+}
+
+.form-group small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--erro);
 }
 
 /* Link Esqueci a senha */
 .forgot-password {
   align-self: center;
   font-size: 13px;
-  color: #4f70e7;
+  color: var(--link);
   font-weight: 500;
   text-decoration: none;
   margin-top: 4px;
@@ -114,45 +334,59 @@
 .btn-primary {
   width: 100%;
   padding: 12px;
-  background-color: #4f70e7;
-  color: #ffffff;
+  background-color: var(--btn-bg);
+  color: var(--btn-texto);
   border: none;
   border-radius: 8px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
-.btn-primary:hover {
-  background-color: #3b5bdb;
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-secondary {
   width: 100%;
   padding: 10px;
-  background-color: #ffffff;
-  color: #4f70e7;
-  border: 1.5px solid #4f70e7;
+  background-color: var(--btn2-bg);
+  color: var(--link);
+  border: 1.5px solid var(--link);
   border-radius: 8px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .btn-secondary:hover {
-  background-color: #f0f4ff;
+  background-color: var(--btn2-bg-hover);
 }
+
 .link-cadastro {
   display: block;
   text-align: center;
   margin-top: 15px;
-  color: #2563eb;
+  color: var(--link);
   text-decoration: none;
   font-size: 14px;
 }
 
 .link-cadastro:hover {
   text-decoration: underline;
+}
+
+/* Telas pequenas: esconde os quadradinhos que ficariam cortados */
+@media (max-width: 640px) {
+  .login-card::before,
+  .login-card::after {
+    display: none;
+  }
 }
