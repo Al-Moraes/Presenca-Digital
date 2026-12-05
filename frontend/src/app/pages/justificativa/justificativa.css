@@ -43,7 +43,6 @@
 }
 
 .logo-placeholder {
-  display: block;
   width: 160px;
   max-width: 100%;
   height: auto;
@@ -513,7 +512,7 @@ textarea::placeholder {
   }
 
   .logo-placeholder {
-    width: 130px;
+    width: 48px;
   }
 
   .sidebar-nav {
