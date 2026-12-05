@@ -6,6 +6,126 @@ html, body {
   font-family: 'Inter', sans-serif;
 }
 
+/* =========================================================
+   0. VARIÁVEIS GLOBAIS (paleta da logo) - uso: var(--azul)
+   As páginas novas/ajustadas usam estas variáveis e passam a
+   respeitar os 3 modos (normal, escuro e alto contraste).
+   ========================================================= */
+:root {
+  /* Marca */
+  --azul-escuro: #0b1f5c;
+  --azul: #1558e8;
+  --azul-hover: #0f47c2;
+  --turquesa: #14b8c4;
+
+  /* Fundos e superfícies */
+  --fundo: #f4f8ff;
+  --fundo-gradiente: linear-gradient(160deg, #eaf2ff 0%, #f4f8ff 45%, #ffffff 100%);
+  --superficie: #ffffff;
+  --superficie-suave: #f7faff;
+
+  /* Textos */
+  --texto: #0b1f5c;
+  --texto-suave: #64748b;
+  --texto-sobre-azul: #ffffff;
+
+  /* Bordas e campos */
+  --borda: #e2e8f0;
+  --borda-campo: #cbd5e1;
+  --borda-campo-hover: #94a3b8;
+  --placeholder: #94a3b8;
+  --campo-bg: #ffffff;
+
+  /* Foco, item ativo, estados */
+  --foco: #1558e8;
+  --foco-anel: rgba(21, 88, 232, 0.18);
+  --ativo-bg: #e4eefd;
+  --ativo-texto: #1558e8;
+  --erro: #b91c1c;
+  --erro-borda: #e5484d;
+  --perigo: #c0392b;
+
+  /* Quadrados decorativos de fundo */
+  --deco-azul: #c3d8f8;
+  --deco-turquesa: #b0e6ec;
+  --deco-azul-suave: #dce9fc;
+  --deco-turquesa-suave: #ddf3f6;
+
+  /* Formas */
+  --raio-campo: 8px;
+  --raio-card: 16px;
+}
+
+html.a11y-modo-escuro {
+  --fundo: #0b1220;
+  --fundo-gradiente: linear-gradient(160deg, #0b1220 0%, #0f172a 55%, #111c33 100%);
+  --superficie: #1e293b;
+  --superficie-suave: #172033;
+
+  --texto: #f1f5f9;
+  --texto-suave: #94a3b8;
+
+  --borda: #334155;
+  --borda-campo: #475569;
+  --borda-campo-hover: #64748b;
+  --placeholder: #94a3b8;
+  --campo-bg: #0f172a;
+
+  --azul: #2563eb;
+  --azul-hover: #1d4ed8;
+  --foco: #60a5fa;
+  --foco-anel: rgba(96, 165, 250, 0.3);
+  --ativo-bg: #1e3a8a;
+  --ativo-texto: #ffffff;
+  --erro: #fca5a5;
+  --erro-borda: #f87171;
+  --perigo: #fca5a5;
+
+  --deco-azul: #172a52;
+  --deco-turquesa: #0f3a46;
+  --deco-azul-suave: #14234a;
+  --deco-turquesa-suave: #0e2f3a;
+}
+
+html.a11y-alto-contraste {
+  --fundo: #000000;
+  --fundo-gradiente: none;
+  --superficie: #000000;
+  --superficie-suave: #000000;
+
+  --texto: #ffffff;
+  --texto-suave: #ffffff;
+  --texto-sobre-azul: #000000;
+
+  --borda: #ffffff;
+  --borda-campo: #ffffff;
+  --borda-campo-hover: #ffff00;
+  --placeholder: #d1d5db;
+  --campo-bg: #000000;
+
+  --azul: #ffff00;
+  --azul-hover: #ffffff;
+  --foco: #ffff00;
+  --foco-anel: rgba(255, 255, 0, 0.45);
+  --ativo-bg: #ffff00;
+  --ativo-texto: #000000;
+  --erro: #ff9a9a;
+  --erro-borda: #ff9a9a;
+  --perigo: #ff9a9a;
+
+  --deco-azul: transparent;
+  --deco-turquesa: transparent;
+  --deco-azul-suave: transparent;
+  --deco-turquesa-suave: transparent;
+}
+
+/* Base do documento */
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+
 /* 1. Foco visível de alto contraste para navegação via teclado (Tab) */
 a:focus-visible,
 button:focus-visible,
@@ -13,7 +133,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid #2563eb !important;
+  outline: 3px solid var(--foco) !important;
   outline-offset: 2px !important;
 }
 
@@ -58,6 +178,9 @@ textarea:focus-visible,
 
 /* =========================================================
    4. MODO ESCURO (DARK MODE - Conforto Visual)
+   Obs.: .login-container e .login-card foram removidos destas
+   listas porque a tela de login agora tem o próprio tema
+   (login-ajustado.css), com card transparente e quadrados.
    ========================================================= */
 html.a11y-modo-escuro,
 html.a11y-modo-escuro body,
@@ -65,8 +188,7 @@ html.a11y-modo-escuro .app-layout,
 html.a11y-modo-escuro .container-admin,
 html.a11y-modo-escuro .main-content,
 html.a11y-modo-escuro .principal,
-html.a11y-modo-escuro .conteudo,
-html.a11y-modo-escuro .login-container {
+html.a11y-modo-escuro .conteudo {
   background-color: #0f172a !important;
   color: #f1f5f9 !important;
 }
@@ -76,7 +198,6 @@ html.a11y-modo-escuro .request-card,
 html.a11y-modo-escuro .card-justificativa,
 html.a11y-modo-escuro .kpi-card,
 html.a11y-modo-escuro .painel-box,
-html.a11y-modo-escuro .login-card,
 html.a11y-modo-escuro .solicitacao,
 html.a11y-modo-escuro .card-resumo,
 html.a11y-modo-escuro .menu-perfil,
@@ -132,12 +253,10 @@ html.a11y-alto-contraste .sidebar,
 html.a11y-alto-contraste .main-content,
 html.a11y-alto-contraste .principal,
 html.a11y-alto-contraste .conteudo,
-html.a11y-alto-contraste .login-container,
 html.a11y-alto-contraste .request-card,
 html.a11y-alto-contraste .card-justificativa,
 html.a11y-alto-contraste .kpi-card,
 html.a11y-alto-contraste .painel-box,
-html.a11y-alto-contraste .login-card,
 html.a11y-alto-contraste .solicitacao,
 html.a11y-alto-contraste .card-resumo,
 html.a11y-alto-contraste .menu-perfil,

@@ -5,15 +5,47 @@
 
 * {
   box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
 }
 
+/* Fundo com gradiente leve e quadrados, como no login */
 .app-layout {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background: #f8fafc;
-  font-family: Arial, sans-serif;
+  background-color: var(--fundo);
+  background-image: var(--fundo-gradiente);
+  color: var(--texto);
   overflow-x: hidden;
+}
+
+/* Quadrados decorativos fixos na tela, atrás de todo o conteúdo */
+.app-layout::before,
+.app-layout::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app-layout::before {
+  top: -50px;
+  right: 80px;
+  width: 170px;
+  height: 170px;
+  border-radius: 28px;
+  background: var(--deco-azul-suave);
+}
+
+.app-layout::after {
+  bottom: -70px;
+  left: 190px;
+  width: 200px;
+  height: 200px;
+  border-radius: 32px;
+  background: var(--deco-turquesa-suave);
 }
 
 /* ==========================================
@@ -21,31 +53,42 @@
 ========================================== */
 
 .sidebar {
-  width: 230px;
-  min-width: 230px;
+  width: 240px;
+  min-width: 240px;
   height: 100vh;
-  background: #ffffff;
-  padding: 20px 14px;
+  background: var(--superficie);
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid #e8edf3;
+  border-right: 1px solid var(--borda);
   position: fixed;
   top: 0;
   left: 0;
+  overflow-y: auto;
+  z-index: 1000;
 }
 
 .sidebar-header {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .logo-placeholder {
-  width: 155px;
+  width: 160px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* Nos modos escuro e alto contraste a logo ganha uma base clara,
+   porque o texto "Presença" é azul escuro */
+:host-context(html.a11y-modo-escuro) .logo-placeholder,
+:host-context(html.a11y-alto-contraste) .logo-placeholder {
+  background: #ffffff;
+  padding: 8px 10px;
+  border-radius: 12px;
 }
 
 /* Navegação */
@@ -59,35 +102,47 @@
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 10px;
-  border-radius: 7px;
-  color: #64748b;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: var(--texto-suave);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 500;
   transition: 0.2s;
 }
 
 .nav-item:hover {
-  background: #f1f5f9;
-  color: #0863b8;
+  background: var(--fundo);
+  color: var(--azul);
 }
 
 .nav-item.active {
-  background: #eff3ff;
-  color: #174e7e;
-  font-weight: 600;
+  background: var(--ativo-bg);
+  color: var(--ativo-texto);
+  font-weight: 500;
+}
+
+.nav-item.logout {
+  color: var(--perigo);
+}
+
+.nav-item.logout:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--perigo);
 }
 
 .icone,
 .nav-icon {
-  width: 19px;
-  height: 19px;
-  min-width: 19px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
 }
 
 .sidebar-footer {
   margin-top: auto;
+  border-top: 1px solid var(--borda);
+  padding-top: 16px;
 }
 
 /* ==========================================
@@ -95,10 +150,16 @@
 ========================================== */
 
 .conteudo {
-  margin-left: 230px;
-  width: calc(100% - 230px);
+  margin-left: 240px;
+  width: calc(100% - 240px);
   min-height: 100vh;
   padding: 27px 36px;
+}
+
+/* Deixa o fundo com gradiente e quadrados aparecer também nos modos escuros
+   (o styles.css global pinta .conteudo com !important) */
+.app-layout .conteudo {
+  background-color: transparent !important;
 }
 
 /* ==========================================
@@ -115,9 +176,9 @@
 }
 
 .topo h1 {
-  font-size: 28px;
-  font-weight: 600;
-  color: #1e293b;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--texto);
   margin: 0;
 }
 
@@ -138,20 +199,20 @@
   min-width: 40px;
   border: none;
   border-radius: 50%;
-  background: #174e7e;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
+  background: var(--azul);
+  color: var(--texto-sobre-azul);
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 5px rgba(18, 33, 122, 0.2);
+  box-shadow: 0 2px 6px rgba(21, 88, 232, 0.25);
+  transition: background-color 0.2s;
 }
 
 .botao-perfil:hover {
-  background: #e4f1fc;
-  color: #174e7e;
+  background: var(--azul-hover);
 }
 
 .menu-perfil {
@@ -159,10 +220,10 @@
   top: 46px;
   right: 0;
   width: 215px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 9px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(11, 31, 92, 0.12);
   padding: 7px;
   z-index: 1000;
   animation: aparecerMenu 0.2s ease;
@@ -182,20 +243,21 @@
 
 .menu-perfil .nome-perfil {
   padding: 9px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--borda);
   margin-bottom: 4px;
   overflow-wrap: anywhere;
 }
 
 .nome-perfil strong {
   display: block;
-  color: #1e293b;
+  color: var(--texto);
   font-size: 14px;
+  font-weight: 500;
 }
 
 .nome-perfil span {
   display: block;
-  color: #64748b;
+  color: var(--texto-suave);
   font-size: 12px;
   margin-top: 4px;
 }
@@ -206,18 +268,18 @@
   border: none;
   background: transparent;
   text-align: left;
-  border-radius: 6px;
-  color: #334155;
+  border-radius: 8px;
+  color: var(--texto);
   font-size: 13px;
   cursor: pointer;
 }
 
 .menu-perfil button:hover {
-  background: #f1f5f9;
+  background: var(--fundo);
 }
 
 .menu-perfil button.sair-perfil {
-  color: #dc2626;
+  color: var(--perigo);
 }
 
 /* ==========================================
@@ -237,15 +299,15 @@
 }
 
 .boas-vindas h2 {
-  font-size: 23px;
-  color: #1e293b;
-  font-weight: 600;
-  margin: 0 0 7px;
+  font-size: 22px;
+  color: var(--texto);
+  font-weight: 500;
+  margin: 0 0 6px;
 }
 
 .boas-vindas p {
   font-size: 15px;
-  color: #64748b;
+  color: var(--texto-suave);
   margin: 0;
 }
 
@@ -261,21 +323,21 @@
 }
 
 .card-resumo {
-  background: #ffffff;
-  border: 1px solid #e8edf3;
-  border-radius: 10px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
   padding: 18px 20px;
   min-height: 98px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 7px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  gap: 6px;
+  box-shadow: 0 1px 3px rgba(11, 31, 92, 0.04);
 }
 
 .card-resumo strong {
-  font-size: 30px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 600;
 }
 
 .card-resumo span {
@@ -284,7 +346,7 @@
 }
 
 /* ==========================================
-   CORES DOS CARDS
+   CORES DOS CARDS (textos com contraste melhor)
 ========================================== */
 
 .card-resumo.pendentes {
@@ -294,7 +356,7 @@
 
 .card-resumo.pendentes strong,
 .card-resumo.pendentes span {
-  color: #e69a32;
+  color: #b45309;
 }
 
 .card-resumo.aprovados {
@@ -304,7 +366,7 @@
 
 .card-resumo.aprovados strong,
 .card-resumo.aprovados span {
-  color: #168b48;
+  color: #15803d;
 }
 
 .card-resumo.recusados {
@@ -314,21 +376,74 @@
 
 .card-resumo.recusados strong,
 .card-resumo.recusados span {
-  color: #d94b4b;
+  color: #b91c1c;
+}
+
+/* Cards coloridos nos modos escuros
+   (o styles.css global força a cor de <strong> e <span>) */
+:host-context(html.a11y-modo-escuro) .card-resumo.pendentes {
+  background-color: #451a03 !important;
+  border-color: #78350f !important;
+}
+
+:host-context(html.a11y-modo-escuro) .card-resumo.aprovados {
+  background-color: #052e16 !important;
+  border-color: #166534 !important;
+}
+
+:host-context(html.a11y-modo-escuro) .card-resumo.recusados {
+  background-color: #450a0a !important;
+  border-color: #7f1d1d !important;
+}
+
+:host-context(html.a11y-modo-escuro) .card-resumo.pendentes strong,
+:host-context(html.a11y-modo-escuro) .card-resumo.pendentes span,
+:host-context(html.a11y-alto-contraste) .card-resumo.pendentes strong,
+:host-context(html.a11y-alto-contraste) .card-resumo.pendentes span {
+  color: #fcd34d !important;
+}
+
+:host-context(html.a11y-modo-escuro) .card-resumo.aprovados strong,
+:host-context(html.a11y-modo-escuro) .card-resumo.aprovados span,
+:host-context(html.a11y-alto-contraste) .card-resumo.aprovados strong,
+:host-context(html.a11y-alto-contraste) .card-resumo.aprovados span {
+  color: #86efac !important;
+}
+
+:host-context(html.a11y-modo-escuro) .card-resumo.recusados strong,
+:host-context(html.a11y-modo-escuro) .card-resumo.recusados span,
+:host-context(html.a11y-alto-contraste) .card-resumo.recusados strong,
+:host-context(html.a11y-alto-contraste) .card-resumo.recusados span {
+  color: #fca5a5 !important;
 }
 
 /* Cores dos textos de status */
 
 .pendente {
-  color: #e69a32;
+  color: #b45309;
 }
 
 .aprovado {
-  color: #16a36a;
+  color: #15803d;
 }
 
 .reprovado {
-  color: #e05252;
+  color: #b91c1c;
+}
+
+:host-context(html.a11y-modo-escuro) .pendente,
+:host-context(html.a11y-alto-contraste) .pendente {
+  color: #fcd34d !important;
+}
+
+:host-context(html.a11y-modo-escuro) .aprovado,
+:host-context(html.a11y-alto-contraste) .aprovado {
+  color: #86efac !important;
+}
+
+:host-context(html.a11y-modo-escuro) .reprovado,
+:host-context(html.a11y-alto-contraste) .reprovado {
+  color: #fca5a5 !important;
 }
 
 /* ==========================================
@@ -343,15 +458,15 @@
 }
 
 .titulo-solicitacoes h2 {
-  font-size: 21px;
-  font-weight: 600;
-  color: #1e293b;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--texto);
   margin: 0;
 }
 
 .titulo-solicitacoes a {
   font-size: 14px;
-  color: #174e7e;
+  color: var(--foco);
   text-decoration: none;
   font-weight: 500;
 }
@@ -371,14 +486,14 @@
 }
 
 .solicitacao {
-  background: #ffffff;
-  border: 1px solid #e8edf3;
-  border-radius: 10px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
   padding: 17px 18px;
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 1px 3px rgba(11, 31, 92, 0.04);
 }
 
 .icone-status {
@@ -390,22 +505,44 @@
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .icone-status.pendente {
   background: #fff5e5;
-  color: #e69a32;
+  color: #b45309;
 }
 
 .icone-status.aprovado {
   background: #e8f8ef;
-  color: #16a36a;
+  color: #15803d;
 }
 
 .icone-status.recusado {
   background: #fff0f0;
-  color: #e05252;
+  color: #b91c1c;
+}
+
+:host-context(html.a11y-modo-escuro) .icone-status.pendente {
+  background-color: #451a03 !important;
+}
+
+:host-context(html.a11y-modo-escuro) .icone-status.aprovado {
+  background-color: #052e16 !important;
+}
+
+:host-context(html.a11y-modo-escuro) .icone-status.recusado {
+  background-color: #450a0a !important;
+}
+
+:host-context(html.a11y-modo-escuro) .icone-status.recusado,
+:host-context(html.a11y-alto-contraste) .icone-status.recusado {
+  color: #fca5a5 !important;
+}
+
+:host-context(html.a11y-alto-contraste) .icone-status {
+  background-color: #000000 !important;
+  border: 1px solid currentColor;
 }
 
 .informacoes {
@@ -416,19 +553,19 @@
 }
 
 .informacoes strong {
-  font-size: 16px;
-  color: #1e293b;
-  font-weight: 600;
+  font-size: 15px;
+  color: var(--texto);
+  font-weight: 500;
 }
 
 .informacoes span {
   font-size: 14px;
-  color: #64748b;
+  color: var(--texto-suave);
 }
 
 .motivo-justificativa {
   font-size: 14px;
-  color: #64748b;
+  color: var(--texto-suave);
   margin: 5px 0 0;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -436,10 +573,11 @@
 
 .lista-solicitacoes > p {
   font-size: 15px;
-  color: #64748b;
+  color: var(--texto-suave);
   padding: 18px;
-  background: #ffffff;
-  border-radius: 8px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
 }
 
 /* ==========================================
@@ -469,7 +607,7 @@
   }
 
   .card-resumo strong {
-    font-size: 27px;
+    font-size: 26px;
   }
 
   .card-resumo span {
@@ -497,6 +635,12 @@
     width: 48px;
   }
 
+  :host-context(html.a11y-modo-escuro) .logo-placeholder,
+  :host-context(html.a11y-alto-contraste) .logo-placeholder {
+    padding: 4px;
+    border-radius: 8px;
+  }
+
   .nav-item {
     justify-content: center;
     padding: 12px 5px;
@@ -513,7 +657,7 @@
   }
 
   .topo h1 {
-    font-size: 23px;
+    font-size: 22px;
   }
 
   .boas-vindas h2 {
@@ -536,7 +680,7 @@
   }
 
   .card-resumo strong {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .card-resumo span {

@@ -7,7 +7,7 @@
 
 * {
   box-sizing: border-box;
-   margin: 0;
+  margin: 0;
   padding: 0;
   font-family: 'Inter', sans-serif;
 }
@@ -15,8 +15,8 @@
 .app-layout {
   display: flex;
   min-height: 100vh;
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--fundo);
+  color: var(--texto);
 }
 
 /* MENU LATERAL */
@@ -26,8 +26,8 @@
   left: 0;
   width: 240px;
   height: 100vh;
-  background-color: #ffffff;
-  border-right: 1px solid #e2e8f0;
+  background-color: var(--superficie);
+  border-right: 1px solid var(--borda);
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
@@ -50,6 +50,15 @@
   object-fit: contain;
 }
 
+/* Nos modos escuro e alto contraste a logo ganha uma base clara,
+   porque o texto "Presença" é azul escuro */
+:host-context(html.a11y-modo-escuro) .logo-placeholder,
+:host-context(html.a11y-alto-contraste) .logo-placeholder {
+  background: #ffffff;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
 /* MENU DE NAVEGAÇÃO */
 .sidebar-nav {
   display: flex;
@@ -65,7 +74,7 @@
   width: 100%;
   padding: 12px 16px;
   border-radius: 8px;
-  color: #64748b;
+  color: var(--texto-suave);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -74,14 +83,14 @@
 }
 
 .nav-item:hover {
-  background: #f1f5f9;
-  color: #2563eb;
+  background: var(--fundo);
+  color: var(--azul);
 }
 
 .nav-item.active {
-  background: #eff6ff;
-  color: #2563eb;
-  font-weight: 600;
+  background: var(--ativo-bg);
+  color: var(--ativo-texto);
+  font-weight: 500;
 }
 
 .nav-icon {
@@ -93,17 +102,17 @@
 /* RODAPÉ DO MENU */
 .sidebar-footer {
   margin-top: auto;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--borda);
   padding-top: 16px;
 }
 
 .nav-item.logout {
-  color: #ef4444;
+  color: var(--perigo);
 }
 
 .nav-item.logout:hover {
-  background: #fef2f2;
-  color: #dc2626;
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--perigo);
 }
 
 /* CONTEÚDO À DIREITA DO MENU */
@@ -115,12 +124,41 @@
   padding: 0;
 }
 
-/* PÁGINA */
+/* PÁGINA (fundo com gradiente leve e quadrados, como no login) */
 .pagina {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 100vh;
   width: 100%;
-  background: #f7f9fc;
+  background-color: var(--fundo);
+  background-image: var(--fundo-gradiente);
   font-family: 'Inter', sans-serif;
+}
+
+.pagina::before,
+.pagina::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.pagina::before {
+  top: 96px;
+  right: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 26px;
+  background: var(--deco-azul-suave);
+}
+
+.pagina::after {
+  bottom: -60px;
+  left: -40px;
+  width: 190px;
+  height: 190px;
+  border-radius: 30px;
+  background: var(--deco-turquesa-suave);
 }
 
 /* CABEÇALHO SEM SETA */
@@ -129,14 +167,15 @@
   display: flex;
   align-items: center;
   padding: 0 35px;
-  border-bottom: 1px solid #eee;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
 }
 
 .cabecalho h1 {
   margin: 0;
-  font-size: 25px;
-  font-weight: 600;
-  color: #263b5a;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--texto);
 }
 
 /* CASO A SETA AINDA EXISTA NO HTML */
@@ -144,31 +183,55 @@
   display: none;
 }
 
-/* ÁREA DO FORMULÁRIO */
+/* ÁREA DO FORMULÁRIO (agora em formato de card) */
 .conteudo {
-  width: 680px;
+  position: relative;
+  width: 720px;
   max-width: calc(100% - 40px);
-  margin: 40px auto 60px;
+  margin: 32px auto 56px;
+  padding: 28px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+}
+
+/* Quadradinho que espia atrás do card, como os pixels da logo */
+.conteudo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 40px;
+  right: -64px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--deco-turquesa);
+}
+
+/* Garante o fundo do card nos modos escuro/alto contraste
+   (o styles.css global pinta .conteudo com !important) */
+.pagina .conteudo {
+  background-color: var(--superficie) !important;
 }
 
 /* CAMPOS */
 .campo {
-  margin-bottom: 30px;
+  margin-bottom: 22px;
 }
 
 .campo label,
 .outra-justificativa label {
   display: block;
-  margin-bottom: 10px;
-  font-size: 17px;
-  font-weight: 600;
-  color: #263b5a;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto);
 }
 
 .campo label span {
-  font-size: 14px;
-  font-weight: normal;
-  color: #888;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--texto-suave);
 }
 
 /* SELECT, DATA E OUTRA JUSTIFICATIVA */
@@ -176,14 +239,22 @@ select,
 input[type="date"],
 .outra-justificativa input {
   width: 100%;
-  height: 58px;
-  padding: 0 18px;
-  border: 1px solid #cfd4dc;
-  border-radius: 4px;
-  background: #fff;
-  color: #555;
-  font-size: 16px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
+  background: var(--campo-bg);
+  color: var(--texto);
+  font-size: 15px;
   outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:hover,
+input[type="date"]:hover,
+.outra-justificativa input:hover,
+textarea:hover {
+  border-color: var(--borda-campo-hover);
 }
 
 select {
@@ -194,7 +265,14 @@ select:focus,
 input[type="date"]:focus,
 .outra-justificativa input:focus,
 textarea:focus {
-  border-color: #2764b8;
+  border-color: var(--foco);
+  box-shadow: 0 0 0 3px var(--foco-anel);
+}
+
+/* Ícone do calendário legível nos modos escuros */
+:host-context(html.a11y-modo-escuro) input[type="date"],
+:host-context(html.a11y-alto-contraste) input[type="date"] {
+  color-scheme: dark;
 }
 
 /* OUTRA JUSTIFICATIVA */
@@ -211,74 +289,92 @@ textarea:focus {
 .btn-adicionar {
   padding: 0 18px;
   border: none;
-  border-radius: 5px;
-  background: #2764b8;
-  color: #fff;
+  border-radius: var(--raio-campo);
+  background: var(--azul);
+  color: var(--texto-sobre-azul);
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .btn-adicionar:hover {
-  background: #1d4f91;
+  background: var(--azul-hover);
 }
 
 /* ÁREA DE ANEXO */
 .area-upload {
   width: 100%;
-  min-height: 260px;
-  border: 1.5px dashed #bfc6d1;
-  border-radius: 5px;
+  min-height: 240px;
+  border: 1.5px dashed var(--borda-campo);
+  border-radius: 12px;
+  background: var(--superficie-suave);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 30px;
-  transition: 0.2s;
-}
-
-.area-upload:hover {
-  border-color: #2764b8;
-  background: #fafcff;
+  padding: 28px;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .icone-upload {
-  font-size: 50px;
-  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: var(--ativo-bg);
+  font-size: 26px;
+  line-height: 1;
 }
 
 .area-upload p {
-  margin: 0 0 7px;
-  font-size: 15px;
-  color: #666;
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--texto);
 }
 
 .area-upload > span {
-  color: #999;
-  font-size: 13px;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+/* Fundo e borda da área de anexo nos modos escuro/alto contraste
+   (o styles.css global pinta .area-upload com !important) */
+.pagina .area-upload {
+  background-color: var(--superficie-suave) !important;
+  border-color: var(--borda-campo) !important;
+}
+
+.pagina .area-upload:hover {
+  border-color: var(--azul) !important;
 }
 
 /* BOTÃO ANEXAR */
 .btn-anexar {
-  margin-top: 20px;
-  padding: 11px 22px;
-  border: 1px solid #2764b8;
-  border-radius: 5px;
-  background: #fff;
-  color: #2764b8;
+  margin-top: 18px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--azul);
+  border-radius: var(--raio-campo);
+  background: var(--superficie);
+  color: var(--azul);
   font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .btn-anexar:hover {
-  background: #2764b8;
-  color: #fff;
+  background: var(--azul);
+  color: var(--texto-sobre-azul);
 }
 
 /* ARQUIVO SELECIONADO */
 .area-upload.arquivo-adicionado {
   min-height: 120px;
   border-style: solid;
-  border-color: #d5dbe3;
 }
 
 .arquivo-info {
@@ -302,20 +398,21 @@ textarea:focus {
 }
 
 .dados-arquivo strong {
-  color: #263b5a;
+  color: var(--texto);
   font-size: 14px;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
 .dados-arquivo span {
-  color: #888;
+  color: var(--texto-suave);
   font-size: 12px;
 }
 
 .btn-remover {
   border: none;
   background: transparent;
-  color: #d9534f;
+  color: var(--perigo);
   font-size: 20px;
   cursor: pointer;
 }
@@ -325,27 +422,36 @@ textarea {
   display: block;
   width: 100%;
   min-height: 110px;
-  padding: 15px;
+  padding: 12px 14px;
   resize: vertical;
-  border: 1px solid #cfd4dc;
-  border-radius: 4px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
+  background: var(--campo-bg);
+  color: var(--texto);
   font-family: inherit;
   font-size: 15px;
   outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder);
 }
 
 /* MENSAGENS */
 .mensagem {
   padding: 13px 16px;
-  border-radius: 5px;
+  border-radius: var(--raio-campo);
   margin-bottom: 20px;
   font-size: 14px;
 }
 
 .erro {
-  background: #fff1f1;
-  border: 1px solid #f0b5b5;
-  color: #c62828;
+  background: color-mix(in srgb, var(--erro-borda) 10%, var(--superficie));
+  border: 1px solid var(--erro-borda);
+  color: var(--erro);
 }
 
 .sucesso {
@@ -354,22 +460,34 @@ textarea {
   color: #287b35;
 }
 
+:host-context(html.a11y-modo-escuro) .sucesso {
+  background: #052e16;
+  border-color: #166534;
+  color: #86efac;
+}
+
+:host-context(html.a11y-alto-contraste) .sucesso {
+  background: #000000;
+  border: 1px solid #86efac;
+  color: #86efac;
+}
+
 /* ENVIAR JUSTIFICATIVA */
 .btn-enviar {
   width: 100%;
-  min-height: 55px;
+  min-height: 48px;
   border: none;
-  border-radius: 5px;
-  background: #2764b8;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: var(--raio-campo);
+  background: var(--azul);
+  color: var(--texto-sobre-azul);
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 0.2s;
 }
 
 .btn-enviar:hover {
-  background: #1d4f91;
+  background: var(--azul-hover);
 }
 
 /* RESPONSIVIDADE */
@@ -378,17 +496,17 @@ textarea {
     flex-direction: column;
   }
 
-.sidebar {
-  position: relative;
-  width: 100%;
-  height: auto;
-  min-width: 0;
-  min-height: auto;
-  margin-left: 0;
-  padding: 16px;
-  border-right: none;
-  border-bottom: 1px solid #e2e8f0;
-}
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: auto;
+    margin-left: 0;
+    padding: 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--borda);
+  }
 
   .sidebar-header {
     margin-bottom: 20px;
@@ -412,10 +530,10 @@ textarea {
     margin-top: 16px;
   }
 
-.main-content {
-  width: 100%;
-  margin-left: 0;
-}
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+  }
 
   .cabecalho {
     min-height: 70px;
@@ -430,6 +548,11 @@ textarea {
     width: auto;
     max-width: calc(100% - 30px);
     margin-top: 25px;
+    padding: 20px;
+  }
+
+  .conteudo::before {
+    display: none;
   }
 
   .area-upload {
